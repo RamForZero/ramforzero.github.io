@@ -10,6 +10,7 @@
 <nav aria-label="Site"><a href="/">RamForZero</a><a href="/ramblings/">Ramblings</a></nav>
 <header><h1>Research Plan 4 Zero</h1><p>Public research notes and experiments to design. No new training results are reported here.</p></header>
 <h2>Research index</h2>
+<p><a href="/research/lsh-alternatives/">What can replace LSH? Adaptive gradient sampling and ACL-family precedents</a></p>
 <ol class="jump"><li><a href="#example-selection">Pick examples before running the model</a></li><li><a href="#neuron-routing">Pick neurons during the forward pass</a></li><li><a href="#no-backprop">Change how the model learns</a></li><li><a href="#first-pilot">First experiment and decision rule</a></li><li><a href="#prompts">Three independent research prompts</a></li></ol>
 <aside><strong>Start with example selection.</strong> It changes one block without also changing the architecture and optimizer. An activation router can reduce work in later layers. It cannot undo the work that already produced its input activation, and it does not provide the loss derivative.</aside>
 
