@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# This hook runs before every push in clones where core.hooksPath is installed.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || {
+  printf 'GitHub pre-push guard FAILED: cannot locate repository root.\n' >&2
+  exit 1
+}
+
+exec "$repo_root/scripts/github-preflight.sh"
