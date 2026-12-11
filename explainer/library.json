@@ -1,0 +1,654 @@
+[
+  {
+    "id": "ire-asd-sd100-research-explainer-20261031",
+    "title": "ASD-STE100 — IRE Research Explainer (Projects 1 & 5)",
+    "description": "Evidence-led status of feedback-budgeted retriever learning and minimal sufficient evidence retrieval: baselines, paired confidence intervals, negative results, novelty limits, compute progress and unfinished tests.",
+    "project": "IRE Research — Projects 1 and 5",
+    "category": "Ongoing research explainer",
+    "tags": [
+      "ASD-STE100",
+      "IRE",
+      "dense retrieval",
+      "teacher feedback",
+      "sufficiency",
+      "research evidence"
+    ],
+    "url": "https://nilansa.github.io/asd-sd100/",
+    "date": "2026-10-31",
+    "indexed_at": "2026-10-31T11:56:15+05:30"
+  },
+  {
+    "id": "ire-teacher-feedback-budget-20261031",
+    "title": "IRE — Teacher Feedback Under a Fixed Budget: Evidence So Far",
+    "description": "Minimalist, evidence-led presentation of the teacher–student retrieval pipeline; SciFact C2–C5 gates; MedCPT teacher strength versus student transfer; C6 two-domain, 10%-gold design and power limits; prior-art boundaries and next tests. C6 results remain pending.",
+    "project": "IRE Team Ceous — Problem 1",
+    "category": "Research progress explainer",
+    "tags": [
+      "ASD-STE100",
+      "IRE",
+      "dense retrieval",
+      "teacher feedback",
+      "MedCPT",
+      "SciFact",
+      "cross-encoder",
+      "distillation",
+      "feedback selection"
+    ],
+    "url": "./explainers/ire-teacher-feedback-budget-2026-10-31.html",
+    "date": "2026-10-31",
+    "indexed_at": "2026-10-31T11:21:24.560+05:30"
+  },
+  {
+    "id": "ire-counterfactual-ranking-survey-20261031",
+    "title": "IRE Individual Research Survey — Counterfactual Ranking from Logged Feedback",
+    "description": "ASD-STE100-style introduction to the solo survey: why clicks are biased, a story-based toy example, counterfactual evaluation and learning pipelines, a short research history, key assumptions, and the approved 15-paper reading spine with tutorial links.",
+    "project": "IRE Individual Research Survey",
+    "category": "Research survey explainer",
+    "tags": [
+      "IRE",
+      "counterfactual ranking",
+      "unbiased learning-to-rank",
+      "logged feedback",
+      "IPS",
+      "ASD-STE100"
+    ],
+    "url": "./explainers/ire-counterfactual-ranking-survey-2026-10-31.html",
+    "date": "2026-10-31",
+    "indexed_at": "2026-10-31T11:08:52+05:30"
+  },
+  {
+    "id": "xmlc-research-atlas-20261028",
+    "title": "XMLC — Extreme Multi-Label Classification: History, Competitions & Research Roadmap",
+    "description": "ASDST100 source-audited atlas: XMLC history and model taxonomy, 6 benchmarks, 2025–26 competition verification, 8 CPU-feasible experiments, 12 research precedents, 18 conference-track deadlines and student eligibility.",
+    "project": "CS Conference Research / XMLC",
+    "category": "Scholarly field explainer and publication roadmap",
+    "tags": [
+      "ASDST100",
+      "ST100 Plus",
+      "XMLC",
+      "extreme multi-label classification",
+      "label retrieval",
+      "BioASQ",
+      "IR",
+      "NLP",
+      "research roadmap",
+      "2027 CFP"
+    ],
+    "url": "./explainers/xmlc-extreme-multilabel-research-atlas-2026-10-28.html",
+    "date": "2026-10-28",
+    "indexed_at": "2026-10-28T01:18:34.913Z"
+  },
+  {
+    "id": "agent-memory-db-ir-literature-atlas-20261028",
+    "title": "Agent Memory × DB/IR — Literature Atlas and One-to-One Crosswalk",
+    "description": "ST100 Plus pictorial study: 7 topic clusters, 41 memory/agent papers, 21 database/IR/systems precedents, 18 audited comparisons, experiment pipelines, and offline bibliography importer.",
+    "project": "Memory Agents / ADAPTEX",
+    "category": "Literature atlas & research gap validation",
+    "tags": [
+      "ST100 Plus",
+      "agent memory",
+      "SIGMOD",
+      "VLDB",
+      "SIGIR",
+      "multi-agent communication",
+      "database prior art",
+      "research checklist"
+    ],
+    "url": "./explainers/agent-memory-db-ir-literature-atlas-2026-10-28.html",
+    "date": "2026-10-28",
+    "indexed_at": "2026-10-28T00:55:00+05:30"
+  },
+  {
+    "id": "ire-survey-critical-proposal-audit-20261027",
+    "title": "IRE Research Survey — Critical Audit of 18 Topic Proposals",
+    "description": "Decision-first ST100+ audit of all 18 research directions against Anil's theory, literature, industry and viva criteria, with reasons, verified paper chain and an initial proposal.",
+    "project": "IRE Optional Research Survey",
+    "category": "Research proposal decision audit",
+    "tags": [
+      "ST100 Plus",
+      "IRE",
+      "research survey",
+      "evaluation",
+      "DPP",
+      "unbiased ranking",
+      "industry",
+      "topics"
+    ],
+    "url": "./explainers/ire-survey-critical-proposal-audit-2026-10-27.html",
+    "date": "2026-10-27",
+    "indexed_at": "2026-10-27T17:00:21.057Z"
+  },
+  {
+    "id": "task-explainer-public-index-20261027",
+    "title": "Task explainer — public status index",
+    "description": "A minimal, dated public snapshot of selected long-running task milestones. Private agent logs, local paths and research outputs are excluded.",
+    "project": "Task Explainer",
+    "category": "Status index",
+    "tags": [
+      "ST100 Plus",
+      "task progress",
+      "detached agents",
+      "public snapshot"
+    ],
+    "url": "./tasks/index.html",
+    "date": "2026-10-27",
+    "indexed_at": "2026-10-27T14:00:03.235Z"
+  },
+  {
+    "id": "ire-research-survey-tutorial-map-20261027",
+    "title": "IRE Research Survey — Topic Map & Tutorial Finder",
+    "description": "Independent six-gate audit of 18 IRE proposals: keep/narrow/merge/reject decisions, 13 connected verified papers (2015–2026), industry evidence, courses, tutorials and a submission-ready scope.",
+    "project": "IRE Optional Research Survey",
+    "category": "Research topic and tutorial map",
+    "tags": [
+      "ST100 Plus",
+      "IRE",
+      "DPP",
+      "unbiased learning-to-rank",
+      "bandits",
+      "active learning",
+      "conference tutorials",
+      "research survey"
+    ],
+    "url": "./explainers/ire-research-survey-tutorial-map-2026-10-27.html",
+    "date": "2026-10-27",
+    "indexed_at": "2026-10-27T11:16:53.724Z"
+  },
+  {
+    "id": "ire-a3-sanity-first-plan-20261027",
+    "title": "IRE Assignment 3 — Evidence-Based Execution Review",
+    "description": "31 Oct extension; existing full/quick runs; two P0 methodology bugs and underscore-based ZIP naming verified against the PDF.",
+    "project": "IRE Assignment 3",
+    "category": "Assignment workflow",
+    "tags": [
+      "ASD-STE100",
+      "ST100 Plus",
+      "IRE",
+      "Assignment 3",
+      "HNSW",
+      "IVF-Flat",
+      "IVF-PQ",
+      "reproducibility"
+    ],
+    "url": "./explainers/ire-a3-sanity-first-plan-2026-10-27.html",
+    "date": "2026-10-27",
+    "indexed_at": "2026-10-27T06:30:59.640Z"
+  },
+  {
+    "id": "ire-quiz2-answerkey-style-20261022",
+    "title": "IRE Quiz 2 — Past Answer Keys & Predicted Questions",
+    "description": "Rapid reconstruction of Quiz-1 (3 parts) and midsem (5 parts) with keyed solutions/mark breakdowns, plus 26 new Quiz-2-style MCQs and five short-answer models.",
+    "project": "Information Retrieval and Extraction",
+    "category": "Quiz preparation",
+    "tags": [
+      "ST100 Plus",
+      "IRE",
+      "Quiz 2",
+      "Quiz 1",
+      "Midsem",
+      "answer key",
+      "practice"
+    ],
+    "url": "./explainers/ire-quiz2-answerkey-style-sprint-2026-10-22.html",
+    "date": "2026-10-22",
+    "indexed_at": "2026-10-22T09:45:12.361Z"
+  },
+  {
+    "id": "ire-quiz2-part-a-b-formula-map-20261022",
+    "title": "IRE Quiz 2 — Part A & B: Interactive Formula Map",
+    "description": "Concise, interactive explanations of all 11 official pre-reading cases, four formulas, symptom-to-principle map, and Zipf, Heaps, inverted-index and compression basics.",
+    "project": "Information Retrieval and Extraction",
+    "category": "Quiz preparation",
+    "tags": [
+      "ASD-STE100",
+      "IRE",
+      "Quiz 2",
+      "Part A",
+      "Part B",
+      "formulas"
+    ],
+    "url": "./explainers/ire-quiz2-part-a-b-formula-map-2026-10-22.html",
+    "date": "2026-10-22",
+    "indexed_at": "2026-10-22T08:54:06.610Z"
+  },
+  {
+    "id": "ire-quiz2-narrated-visual-20261022",
+    "title": "IRE Quiz 2 — Narrated Visual Sprint",
+    "description": "14 self-contained visual slides covering all eleven official Quiz-2 scenarios, with selectable device voice, captions, and keyboard navigation.",
+    "project": "Information Retrieval and Extraction",
+    "category": "Visual exam revision",
+    "tags": [
+      "ST100 Plus",
+      "IRE",
+      "Quiz 2",
+      "voice narration",
+      "captions"
+    ],
+    "url": "./explainers/ire-quiz2-visual-audio-2026-10-22.html",
+    "date": "2026-10-22",
+    "indexed_at": "2026-10-22T08:36:47.512Z"
+  },
+  {
+    "id": "ire-quiz2-five-pass-20261022",
+    "title": "IRE Quiz 2 — Progressive ST100+ Mastery (10 Passes)",
+    "description": "Ten passes: 10-minute primer, core mechanisms, formula intuition, 30 original questions, exact slide references, 14 Otter-derived answers, 16 Socratic drills, a 20-question mock, adaptive repair and 12 combined-principle scenarios.",
+    "project": "Information Retrieval and Extraction",
+    "category": "Quiz preparation",
+    "tags": [
+      "ST100 Plus",
+      "ASD-STE100",
+      "IRE",
+      "Quiz 2",
+      "Anil Nelakanti"
+    ],
+    "url": "./explainers/ire-quiz2-five-pass-2026-10-22.html",
+    "date": "2026-10-22",
+    "indexed_at": "2026-10-22T06:33:21.446Z"
+  },
+  {
+    "id": "ire-github-a1-a2-final-viva-20261019",
+    "title": "IRE A1 + A2 — GitHub-First Viva & Predicted Quiz 2",
+    "description": "30-minute ST100+ guide linking both actual GitHub repos, safe tests, submissions 900266/944690/905893, Quiz 1 facts, A2 mechanism and inferred Quiz 2 oral questions.",
+    "project": "IRE Assignments 1 & 2",
+    "category": "GitHub-first viva study",
+    "tags": [
+      "ST100 Plus",
+      "A1",
+      "A2",
+      "GitHub",
+      "Quiz 1",
+      "predicted Quiz 2",
+      "LightGBM"
+    ],
+    "url": "./explainers/ire-a1-a2-github-viva-quiz-prediction-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T21:55:45.627220+05:30"
+  },
+  {
+    "id": "ire-ann-scaling-explainer-20261019",
+    "title": "IRE — HNSW, Percentiles, Memory, Throughput & 10×",
+    "description": "ST100+ visual guide to efSearch versus IVF nprobe, p99 versus mean, disk index versus RSS, QPS, per-1000 cost and 10× scaling.",
+    "project": "IRE Assignments 1 & 2",
+    "category": "Viva concept study",
+    "tags": [
+      "ST100 Plus",
+      "HNSW",
+      "efSearch",
+      "nprobe",
+      "percentiles",
+      "memory",
+      "scaling"
+    ],
+    "url": "./explainers/ire-ann-percentiles-memory-throughput-10x-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T21:55:45.627220+05:30"
+  },
+  {
+    "id": "ire-code-viva-guide-20261019",
+    "title": "IRE A1 + A2 — Code Walkthrough and Viva",
+    "description": "ST100+ hands-on VS Code guide: safe tested commands, exact BM25 postings, FAISS user vectors, LightGBM, metric implementations, latency profiling and viva drills.",
+    "project": "IRE Assignments 1 & 2",
+    "category": "Code viva study",
+    "tags": [
+      "ST100 Plus",
+      "IR",
+      "A1",
+      "A2",
+      "code",
+      "viva",
+      "BM25",
+      "LightGBM"
+    ],
+    "url": "./explainers/ire-a1-a2-code-viva-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T20:47:06.276143+05:30"
+  },
+  {
+    "id": "ire-code-viva-graphify-a2-20261019",
+    "title": "IRE A2 — Graphify Interactive Code Map",
+    "description": "AST-extracted interactive graph of the submitted A2 source: 233 code nodes and 523 connections.",
+    "project": "IRE Assignments 1 & 2",
+    "category": "Code graph",
+    "tags": [
+      "ST100 Plus",
+      "code walkthrough",
+      "Graphify",
+      "IR",
+      "viva"
+    ],
+    "url": "./explainers/ire-a1-a2-graphify-a2-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T20:47:06.276138+05:30"
+  },
+  {
+    "id": "ire-code-viva-graphify-a1-20261019",
+    "title": "IRE A1 — Graphify Interactive Code Map",
+    "description": "AST-extracted interactive graph of the A1 source: 83 code nodes and 127 connections, with file and function symbols.",
+    "project": "IRE Assignments 1 & 2",
+    "category": "Code graph",
+    "tags": [
+      "ST100 Plus",
+      "code walkthrough",
+      "Graphify",
+      "IR",
+      "viva"
+    ],
+    "url": "./explainers/ire-a1-a2-graphify-a1-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T20:47:06.276014+05:30"
+  },
+  {
+    "id": "ire-viva-sprint-asd-ste100-20261019",
+    "title": "IRE A1 + A2 — 3-Hour Viva Preparation",
+    "description": "Interactive ASD-STE100 study sprint: Anil's likely questions, real profiling and index-size measurements, BM25 parameter simulator, A1/A2 pipelines, formulas, checklist and mock viva.",
+    "project": "IRE Assignments 1 & 2",
+    "category": "Assignment viva study",
+    "tags": [
+      "information retrieval",
+      "BM25",
+      "FAISS HNSW",
+      "LightGBM",
+      "latency",
+      "profiling",
+      "viva",
+      "ST100 Plus"
+    ],
+    "url": "./explainers/ire-viva-sprint-asd-ste100-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T14:36:23.936Z"
+  },
+  {
+    "id": "agent-memory-communication-track-20261019",
+    "title": "Agent Memory — Storage vs Multi-Agent Communication",
+    "description": "A clear visual contrast between evidence retrieval and agent routing, including example queries, metrics and falsifiable research questions.",
+    "project": "Memory Agents",
+    "category": "Research explainer",
+    "tags": [
+      "multi-agent communication",
+      "agent memory",
+      "routing",
+      "ST100 Plus"
+    ],
+    "url": "./explainers/memory-communication-routing-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T12:55:25+05:30"
+  },
+  {
+    "id": "adaptex-mem-dbms-gap-20261019",
+    "title": "ADAPTEX-MEM — DBMS Research Gap and Experiment Plan",
+    "description": "Which recent SIGMOD results overlap with adaptive memory, where expensive failures might remain, and how to test query-conditioned retrieval before inventing indexes.",
+    "project": "ADAPTEX-MEM",
+    "category": "Research explainer",
+    "tags": [
+      "database systems",
+      "adaptive retrieval",
+      "index selection",
+      "ST100 Plus"
+    ],
+    "url": "./explainers/adaptex-mem-dbms-gap-2026-10-19.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T12:55:24+05:30"
+  },
+  {
+    "id": "ire-a3-ann-benchmark-study",
+    "title": "IRE Assignment 3 — Understand ANN Benchmarking",
+    "description": "Plain-English study guide to HNSW, IVF-Flat, IVF-PQ, tie-safe recall@10, fair benchmark design, controlled experiments and the exact A3 deliverables.",
+    "project": "IRE Assignment 3",
+    "category": "Assignment study",
+    "tags": [
+      "information retrieval",
+      "approximate nearest neighbour",
+      "HNSW",
+      "FAISS",
+      "benchmarking",
+      "ST100 Plus"
+    ],
+    "url": "./explainers/ire-assignment-3-ann-benchmark-study.html",
+    "date": "2026-10-19",
+    "indexed_at": "2026-10-19T12:00:59.150+05:30"
+  },
+  {
+    "id": "indoml-2026-postmortem",
+    "title": "IndoML 2026 — What the validation results taught me",
+    "description": "A careful postmortem of local noise-event detection and speech-enhancement results, including split design, rejected experiments and limits on leaderboard claims.",
+    "project": "IndoML Datathon 2026",
+    "category": "Technical postmortem",
+    "tags": [
+      "machine learning",
+      "audio",
+      "validation",
+      "noise event detection",
+      "speech enhancement",
+      "ST100 Plus"
+    ],
+    "url": "./explainers/indoml-2026-postmortem.html",
+    "date": "2026-10-16",
+    "indexed_at": "2026-10-16T20:06:16+05:30"
+  },
+  {
+    "id": "adaptex-mem-research-blueprint",
+    "title": "ADAPTEX-MEM — Research Blueprint",
+    "description": "Source-grounded research plan for adaptive agent memory, retrieval, and controlled experiments.",
+    "url": "https://nilansa.github.io/old.nsbits.github.io/adaptex-mem-research-2026/",
+    "project": "ADAPTEX-MEM",
+    "category": "Research",
+    "tags": [
+      "agent memory",
+      "adaptive retrieval",
+      "ST100 Plus"
+    ],
+    "date": "2026-10-16",
+    "indexed_at": "2026-10-16T13:37:42+05:30"
+  },
+  {
+    "id": "ire-project-metrics",
+    "title": "Retrieval Metrics & Research Audit",
+    "description": "An audit of the IRE project's retrieval metrics and research evidence.",
+    "project": "IRE",
+    "category": "Related research",
+    "tags": [
+      "information retrieval",
+      "metrics",
+      "evaluation",
+      "research"
+    ],
+    "url": "https://nilansa.github.io/ire-project-2026/metrics.html",
+    "date": "2026-10-12",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-start-here",
+    "title": "GreenHome — Start here",
+    "description": "An accurate map of the submitted product—what is learned, what is calculated, and what is only assumed.",
+    "project": "GreenHome",
+    "category": "Overview",
+    "tags": [
+      "introduction",
+      "architecture",
+      "evidence",
+      "ST100 Plus"
+    ],
+    "url": "./explainers/greenhome/index.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-start-here-v1-archive",
+    "title": "GreenHome — Start here (older version)",
+    "description": "The earlier ST100 v1 introduction, preserved as an archive alongside the current canonical guide.",
+    "project": "GreenHome",
+    "category": "Overview",
+    "tags": [
+      "archive",
+      "version 1",
+      "introduction",
+      "ST100"
+    ],
+    "url": "./explainers/greenhome/index-st100-v1.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-dataset",
+    "title": "GreenHome — The dataset",
+    "description": "Source fields, dates, missing data and the crucial boundary between an observation and an assumption.",
+    "project": "GreenHome",
+    "category": "Data & models",
+    "tags": [
+      "NEED",
+      "data quality",
+      "observations",
+      "features"
+    ],
+    "url": "./explainers/greenhome/01-dataset.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-models",
+    "title": "GreenHome — The trained models",
+    "description": "Two models, five categorical features, a 60/20/20 split and honest held-out results.",
+    "project": "GreenHome",
+    "category": "Data & models",
+    "tags": [
+      "machine learning",
+      "regression",
+      "validation",
+      "energy use"
+    ],
+    "url": "./explainers/greenhome/02-models.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-scoring-engine",
+    "title": "GreenHome — Scoring and simulation",
+    "description": "Weighted score, feasibility, fuel-aware scenario arithmetic and budget-aware plan selection.",
+    "project": "GreenHome",
+    "category": "Data & models",
+    "tags": [
+      "scoring",
+      "simulation",
+      "retrofit",
+      "budget"
+    ],
+    "url": "./explainers/greenhome/03-engine.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-llm-query-flow",
+    "title": "GreenHome — LLM and query flow",
+    "description": "From a natural-language request to verified JSON, homeowner confirmation and grounded answers.",
+    "project": "GreenHome",
+    "category": "Product & practice",
+    "tags": [
+      "LLM",
+      "natural language",
+      "validation",
+      "product flow"
+    ],
+    "url": "./explainers/greenhome/04-llm.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-live-demo",
+    "title": "GreenHome — Four-minute demo",
+    "description": "A complete timed script using a concrete, reproducible example from the submitted main branch.",
+    "project": "GreenHome",
+    "category": "Product & practice",
+    "tags": [
+      "demo",
+      "presentation",
+      "walkthrough",
+      "script"
+    ],
+    "url": "./explainers/greenhome/05-demo.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-judge-questions",
+    "title": "GreenHome — Judge questions",
+    "description": "Precise answers to likely technical, scientific, commercial and trust questions.",
+    "project": "GreenHome",
+    "category": "Product & practice",
+    "tags": [
+      "judges",
+      "FAQ",
+      "trust",
+      "limitations"
+    ],
+    "url": "./explainers/greenhome/06-judges.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-roadmap-sources",
+    "title": "GreenHome — Next steps and sources",
+    "description": "A practical roadmap, reproducibility commands, known limits and clickable source-of-truth files.",
+    "project": "GreenHome",
+    "category": "Further reading",
+    "tags": [
+      "roadmap",
+      "reproducibility",
+      "sources",
+      "limitations"
+    ],
+    "url": "./explainers/greenhome/07-roadmap.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "greenhome-retrofit-pipeline",
+    "title": "GreenHome — Retrofit recommendation pipeline",
+    "description": "Interactive, source-grounded walkthrough of the exact GreenHome retrofit recommendation pipeline, plus a worked fuel-by-fuel example.",
+    "project": "GreenHome",
+    "category": "Product & practice",
+    "tags": [
+      "ST100 Plus",
+      "recommendations",
+      "pipeline",
+      "worked example"
+    ],
+    "url": "./explainers/greenhome/08-retrofit-pipeline-st100plus.html",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "ire-project",
+    "title": "Search-Induced Supervision",
+    "description": "An overview of the IRE project centered on search-induced supervision for information retrieval.",
+    "project": "IRE",
+    "category": "Related research",
+    "tags": [
+      "information retrieval",
+      "extraction",
+      "research",
+      "project"
+    ],
+    "url": "https://nilansa.github.io/ire-project-2026/",
+    "date": "2026-10-11",
+    "indexed_at": "2026-10-16T12:42:57+05:30"
+  },
+  {
+    "id": "world-models-yann-lecun-20261211",
+    "title": "World Models",
+    "description": "A first-principles guide to JEPA, physical understanding, predictive representations and intelligent planning.",
+    "project": "ICWM — World Models",
+    "category": "Research explainer",
+    "tags": [
+      "world models",
+      "JEPA",
+      "latent prediction",
+      "physical reasoning",
+      "planning",
+      "uncertainty",
+      "ICWM"
+    ],
+    "url": "./worldmodels/",
+    "date": "2026-12-11",
+    "indexed_at": "2026-12-11T17:18:09+05:30"
+  }
+]

@@ -1,0 +1,1057 @@
+{
+  "version": 1,
+  "date": "2026-10-28",
+  "scope": "curated—not exhaustive; verified venue status where available",
+  "clusters": [
+    {
+      "id": "write",
+      "name": "1 · Memory writing, updates & consolidation",
+      "description": "What persists; corrections, temporal events, graph links, semantic updates."
+    },
+    {
+      "id": "retrieval",
+      "name": "2 · Retrieval, multi-hop evidence & rank fusion",
+      "description": "How the right memory record is found among many."
+    },
+    {
+      "id": "hierarchy",
+      "name": "3 · Hierarchies, compression & cache tiers",
+      "description": "How to afford long histories without destroying useful detail."
+    },
+    {
+      "id": "adaptive",
+      "name": "4 · Learned routing, budgets & memory actions",
+      "description": "Which operation/configuration should be chosen for this query?"
+    },
+    {
+      "id": "communication",
+      "name": "5 · Inter-agent directory, routing & message cost",
+      "description": "Which agent knows, communicates, or takes responsibility?"
+    },
+    {
+      "id": "governance",
+      "name": "6 · Provenance, access control & truth maintenance",
+      "description": "What the agent may see, and whether evidence is current and justified."
+    },
+    {
+      "id": "benchmark",
+      "name": "7 · Workloads & benchmarks",
+      "description": "Which tasks expose long-term memory failures?"
+    }
+  ],
+  "papers": [
+    {
+      "id": "generative",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "venue": "UIST",
+      "year": 2023,
+      "cluster": "write",
+      "mechanism": "Memory stream ranked by recency, importance and relevance; reflection builds higher-level memories.",
+      "limit": "Agent simulation and language reasoning go beyond classical caching.",
+      "url": "https://doi.org/10.1145/3586183.3606763",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "reflexion",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "venue": "NeurIPS",
+      "year": 2023,
+      "cluster": "write",
+      "mechanism": "Store verbal feedback as episodic memory and reuse it on subsequent attempts.",
+      "limit": "The stored artifact is a learned natural-language lesson, not merely a cached query result.",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "ircor",
+      "title": "Interleaving Retrieval with Chain-of-Thought Reasoning (IRCoT)",
+      "venue": "ACL",
+      "year": 2023,
+      "cluster": "retrieval",
+      "mechanism": "Alternate intermediate reasoning with retrieval to obtain multi-hop evidence.",
+      "limit": "Correctness depends on generated intermediate steps and retrieval accuracy.",
+      "url": "https://aclanthology.org/2023.acl-long.557/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "flare",
+      "title": "Active Retrieval Augmented Generation (FLARE)",
+      "venue": "EMNLP",
+      "year": 2023,
+      "cluster": "adaptive",
+      "mechanism": "Predict forthcoming sentences, retrieve context proactively, revise uncertain generations.",
+      "limit": "More than static retrieval; uncertainty-conditioned LLM generation.",
+      "url": "https://aclanthology.org/2023.emnlp-main.495/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "locomo",
+      "title": "LoCoMo: Evaluating Very Long-Term Conversational Memory of LLM Agents",
+      "venue": "ACL",
+      "year": 2024,
+      "cluster": "benchmark",
+      "mechanism": "Long multi-session conversations with questions about speaker information, chronology and reasoning.",
+      "limit": "Benchmark, not a memory mechanism.",
+      "url": "https://aclanthology.org/2024.acl-long.747/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "raptor",
+      "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+      "venue": "ICLR",
+      "year": 2024,
+      "cluster": "hierarchy",
+      "mechanism": "Cluster and summarize documents recursively; retrieve across a hierarchy of abstraction.",
+      "limit": "Summaries can discard exact facts; structure differs from LRU-style caching.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "hipporag",
+      "title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
+      "venue": "NeurIPS",
+      "year": 2024,
+      "cluster": "retrieval",
+      "mechanism": "Encode entity associations as a knowledge graph and use Personalized PageRank-style traversal.",
+      "limit": "KG construction and entity linking are LLM-era decisions; PPR itself is old.",
+      "url": "https://proceedings.nips.cc/paper_files/paper/2024/hash/6ddc001d07ca4f319af96a3024f6dbd1-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate and Critique through Self-Reflection",
+      "venue": "ICLR",
+      "year": 2024,
+      "cluster": "adaptive",
+      "mechanism": "Learn when to retrieve and critique generated text using reflection tokens.",
+      "limit": "Learned control and answer faithfulness are not ordinary SQL query planning.",
+      "url": "https://research.ibm.com/publications/self-rag-learning-to-retrieve-generate-and-critique-through-self-reflection",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "metagpt",
+      "title": "MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework",
+      "venue": "ICLR",
+      "year": 2024,
+      "cluster": "communication",
+      "mechanism": "Specialized roles, SOPs and structured handoffs coordinate LLM agents.",
+      "limit": "Role handoffs do not establish ZooKeeper-style consistency guarantees.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "chatdev",
+      "title": "ChatDev: Communicative Agents for Software Development",
+      "venue": "ACL",
+      "year": 2024,
+      "cluster": "communication",
+      "mechanism": "Agents with complementary roles collaborate through chat-chain messages.",
+      "limit": "Message semantics and generated artifacts differ from a deterministic workflow engine.",
+      "url": "https://aclanthology.org/2024.acl-long.810/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "debate",
+      "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+      "venue": "ICML",
+      "year": 2024,
+      "cluster": "communication",
+      "mechanism": "Multiple language models exchange arguments before consensus.",
+      "limit": "Debate quality is separate from minimizing routing cost.",
+      "url": "https://proceedings.mlr.press/v235/du24e.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "venue": "ICLR",
+      "year": 2025,
+      "cluster": "benchmark",
+      "mechanism": "Test information extraction, multi-session synthesis, temporal reasoning, updates and abstention.",
+      "limit": "End-to-end accuracy and retrieval Recall@K must be reported separately.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "amem",
+      "title": "A-Mem: Agentic Memory for LLM Agents",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "cluster": "write",
+      "mechanism": "Create memory notes, links and evolved labels; refine relationships as experience arrives.",
+      "limit": "Link creation is semantic, not a B-tree operation.",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "agentprune",
+      "title": "Cut the Crap: An Economical Communication Pipeline for LLM-based Multi-Agent Systems",
+      "venue": "ICLR",
+      "year": 2025,
+      "cluster": "communication",
+      "mechanism": "Prune communication links within a multi-agent interaction graph.",
+      "limit": "The selected graph affects reasoning quality, unlike ordinary static message filtering.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/bbc461518c59a2a8d64e70e2c38c4a0e-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "agentdropout",
+      "title": "AgentDropout: Dynamic Agent Elimination for Token-Efficient and High-Performance LLM-Based Multi-Agent Collaboration",
+      "venue": "ACL",
+      "year": 2025,
+      "cluster": "communication",
+      "mechanism": "Remove less useful agents and edges in a task-dependent multi-agent system.",
+      "limit": "Dropping an agent may remove unique evidence; cannot optimize only message count.",
+      "url": "https://aclanthology.org/2025.acl-long.1170/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memoryos",
+      "title": "Memory OS of AI Agent",
+      "venue": "EMNLP",
+      "year": 2025,
+      "cluster": "hierarchy",
+      "mechanism": "Manage short-, mid- and long-term memory with tiering and replacement analogies.",
+      "limit": "Names borrow OS concepts; actual eviction implementation requires inspection.",
+      "url": "https://aclanthology.org/2025.emnlp-main.1318/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "mem0",
+      "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+      "venue": "ECAI",
+      "year": 2025,
+      "cluster": "write",
+      "mechanism": "Extract, consolidate, update and retrieve persistent memories; includes graph-enhanced variant.",
+      "limit": "Compare concrete write/update semantics, not merely vector-store presence.",
+      "url": "https://journals.sagepub.com/doi/10.3233/FAIA251160",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "mindforge",
+      "title": "MindForge: Empowering Embodied Agents with Theory of Mind for Lifelong Cultural Learning",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "cluster": "communication",
+      "mechanism": "Maintain and share agent-specific evolving social/cultural knowledge.",
+      "limit": "Communication includes interpretation of other agents' beliefs.",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "lightmem",
+      "title": "LightMem: Lightweight and Efficient Memory-Augmented Generation",
+      "venue": "ICLR",
+      "year": 2026,
+      "cluster": "hierarchy",
+      "mechanism": "Separate short-term sensory processing and longer-term offline consolidation.",
+      "limit": "Offline consolidation is not interchangeable with caching.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a05b72653ec5b473732129829ae04195-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "assomem",
+      "title": "AssoMem: Scalable Memory QA with Multi-Signal Associative Retrieval",
+      "venue": "ICLR",
+      "year": 2026,
+      "cluster": "retrieval",
+      "mechanism": "Use associative links and temporal/importance signals to recover dispersed clues.",
+      "limit": "Learned association and LLM-derived links matter beyond graph search itself.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a921f335253add9996d5175ad30896ec-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "adamem",
+      "title": "AdaMEM: Test-Time Adaptive Memory for Language Agents",
+      "venue": "ICML",
+      "year": 2026,
+      "cluster": "adaptive",
+      "mechanism": "Combine long-term trajectory memory with short-term generated strategy guidance.",
+      "limit": "Adaptation targets evolving agent decisions, not just the index access path.",
+      "url": "https://proceedings.mlr.press/v306/zhang26cn.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memoryr1",
+      "title": "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning",
+      "venue": "ACL",
+      "year": 2026,
+      "cluster": "adaptive",
+      "mechanism": "Use reinforcement learning for memory operations such as adding, updating and retrieving.",
+      "limit": "Agent feedback and write correctness differ from selecting a physical DB index.",
+      "url": "https://aclanthology.org/2026.acl-long.583/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "agemem",
+      "title": "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents",
+      "venue": "ACL",
+      "year": 2026,
+      "cluster": "adaptive",
+      "mechanism": "Train a unified policy over short- and long-term memory operations.",
+      "limit": "Joint action policy is not merely rank fusion.",
+      "url": "https://aclanthology.org/2026.acl-long.981/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memora",
+      "title": "Memora: A Harmonic Memory Representation Balancing Abstraction and Specificity",
+      "venue": "ICML",
+      "year": 2026,
+      "cluster": "retrieval",
+      "mechanism": "Preserve explicit retrieval cues and specific details while abstracting experiences.",
+      "limit": "LLM abstraction and selective retention introduce semantic information loss.",
+      "url": "https://proceedings.mlr.press/v306/xia26k.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "apdmem",
+      "title": "APDMem: Agent-Controlled Progressive Disclosure for Query-Adaptive Long-Term Memory",
+      "venue": "EMNLP Industry",
+      "year": 2026,
+      "cluster": "hierarchy",
+      "mechanism": "Maintain thematic summaries, key facts, turn-level evidence and raw messages; progressively disclose deeper evidence when needed.",
+      "limit": "Industry deployment metrics and task datasets determine novelty.",
+      "url": "https://aclanthology.org/2026.emnlp-industry.81/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "atommemfacts",
+      "title": "AtomMem: Building Simple and Effective Memory System for LLM Agents via Atomic Facts",
+      "venue": "EMNLP",
+      "year": 2026,
+      "cluster": "retrieval",
+      "mechanism": "Represent atomic facts, event hierarchy and temporal profiles for evidence retrieval.",
+      "limit": "Different work from the learned-operation AtomMem below.",
+      "url": "https://aclanthology.org/2026.emnlp-main.2387/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "atommemrl",
+      "title": "AtomMem: Learnable Dynamic Agentic Memory with Atomic Memory Operation",
+      "venue": "EMNLP",
+      "year": 2026,
+      "cluster": "adaptive",
+      "mechanism": "Learn summarization and memory-management actions over interaction histories.",
+      "limit": "Distinct paper from fact-structured AtomMem despite shared project name.",
+      "url": "https://aclanthology.org/2026.emnlp-main.1431/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memma",
+      "title": "MemMA: Coordinating the Memory Cycle through Multi-Agent Reasoning and In-Situ Self-Evolution",
+      "venue": "EMNLP",
+      "year": 2026,
+      "cluster": "communication",
+      "mechanism": "Use agents to assess and repair memory through QA and collaborative reasoning.",
+      "limit": "Multiple agent roles incur new coordination overhead.",
+      "url": "https://aclanthology.org/2026.emnlp-main.2339/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "collabmem",
+      "title": "COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems",
+      "venue": "EMNLP",
+      "year": 2026,
+      "cluster": "communication",
+      "mechanism": "Diagnostic multi-agent memory benchmark for sharing, permissions, routing, provenance, authority, retention; includes a TMS-GRAPH++ baseline.",
+      "limit": "The benchmark is not itself a routing algorithm; it adds agent-specific constraints and baseline evidence.",
+      "url": "https://aclanthology.org/2026.emnlp-main.1194/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "cimemories",
+      "title": "CIMemories: A Compositional Benchmark For Contextual Integrity In LLMs",
+      "venue": "ICLR",
+      "year": 2026,
+      "cluster": "governance",
+      "mechanism": "Benchmark inappropriate memory information disclosure across user-task contexts with compositional profile attributes.",
+      "limit": "A privacy failure benchmark, not an implemented role-based access-control database.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9a2bcfaf383638e166162a25b6dff125-Abstract-Conference.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "helm",
+      "title": "HELM: Steering Long-Horizon Agents with Learned Hierarchical Memory and Epistemic Governance",
+      "venue": "EMNLP",
+      "year": 2026,
+      "cluster": "governance",
+      "mechanism": "Track evidence provenance, freshness and knowledge-status distinctions.",
+      "limit": "A new output-grounding problem, despite old provenance theory.",
+      "url": "https://aclanthology.org/2026.emnlp-main.721/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "shardmemo",
+      "title": "ShardMemo: Scope-Before-Routing for Agentic Memory Retrieval",
+      "venue": "EMNLP Findings",
+      "year": 2026,
+      "cluster": "governance",
+      "mechanism": "Filter permissible memory shards first, then learn a shard router for budgeted ANN retrieval.",
+      "limit": "Very close to an agent-memory query-plan proposal; not a main-track EMNLP paper.",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1806/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "vikingmem",
+      "title": "VikingMem: A Memory Base Management System for Stateful LLM-based Applications",
+      "venue": "VLDB",
+      "year": 2026,
+      "cluster": "write",
+      "mechanism": "Event/entity abstractions, temporal consolidation, fading and state evolution on a vector engine.",
+      "limit": "Agent-native memory DB management is already a researched systems problem.",
+      "url": "https://arxiv.org/abs/2605.29640",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "linkedinhltm",
+      "title": "Hierarchical Long-Term Semantic Memory for LinkedIn's Hiring Agent",
+      "venue": "KDD",
+      "year": 2026,
+      "cluster": "hierarchy",
+      "mechanism": "Schema-aligned tree, provenance, privacy-aware low-latency retrieval and production deployment.",
+      "limit": "KDD venue reported by paper lists; use official proceedings to recheck track.",
+      "url": "https://arxiv.org/abs/2604.26197",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memoryarena",
+      "title": "Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks",
+      "venue": "ICML",
+      "year": 2026,
+      "cluster": "benchmark",
+      "mechanism": "Agent tasks where memory is useful for later decisions, not solely QA recall.",
+      "limit": "Benchmarks action success; not equivalent to LongMemEval Recall@K.",
+      "url": "https://proceedings.mlr.press/v306/he26am.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "agentselect",
+      "title": "AgentSelect: Benchmark for Narrative Query-to-Agent Recommendation",
+      "venue": "ICML",
+      "year": 2026,
+      "cluster": "communication",
+      "mechanism": "Recommend capable agent configurations using narrative task and capability profiles.",
+      "limit": "An agent directory has measurable selection/routing baselines already.",
+      "url": "https://proceedings.mlr.press/v306/shi26ac.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memoryagentbench",
+      "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+      "venue": "ICLR",
+      "year": 2026,
+      "cluster": "benchmark",
+      "mechanism": "MemoryAgentBench evaluates accurate retrieval, test-time learning, long-range understanding and selective forgetting.",
+      "limit": "Probes skills, not a specific memory index.",
+      "url": "https://openreview.net/forum?id=DT7JyQC3MR",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "amabench",
+      "title": "AMA-Bench: Evaluating Long-Horizon Memory for Agentic Applications",
+      "venue": "ICML",
+      "year": 2026,
+      "cluster": "benchmark",
+      "mechanism": "Benchmark real and synthetic agent-environment trajectories; tests causal information, long-horizon memory and introduces AMA-Agent.",
+      "limit": "The benchmark and proposed causality-graph agent go beyond simple dialogue factual recall.",
+      "url": "https://proceedings.mlr.press/v306/zhao26bs.html",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "locomoplus",
+      "title": "Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for LLM Agents",
+      "venue": "ACL",
+      "year": 2026,
+      "cluster": "benchmark",
+      "mechanism": "Adds harder constraint-sensitive memory situations.",
+      "limit": "Careful negative controls avoid winning via simple chronology cues.",
+      "url": "https://aclanthology.org/2026.acl-long.1150/",
+      "status": "peer-reviewed"
+    },
+    {
+      "id": "memagentpreprint",
+      "title": "MemAgent: Learning to Manage Heterogeneous Memory Providers for LLM Agents",
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "cluster": "adaptive",
+      "mechanism": "Learn provider selection, whether to use short-term memory, and where to write experiences.",
+      "limit": "Major novelty threat to heterogeneous-router proposals; no top-conference acceptance verified.",
+      "url": "https://arxiv.org/abs/2609.32521",
+      "status": "preprint"
+    },
+    {
+      "id": "memforestpreprint",
+      "title": "MemForest: An Efficient Agent Memory System with Hierarchical Temporal Indexing",
+      "venue": "arXiv / VLDB 2027 submission",
+      "year": 2026,
+      "cluster": "hierarchy",
+      "mechanism": "Parallel extraction and a temporal tree with local dirty-path maintenance.",
+      "limit": "Do not label as accepted VLDB 2026; author repository says VLDB 2027 submission.",
+      "url": "https://arxiv.org/abs/2605.23986",
+      "status": "preprint"
+    }
+  ],
+  "priors": [
+    {
+      "id": "systemr",
+      "title": "Access Path Selection in a Relational Database Management System",
+      "venue": "SIGMOD",
+      "year": 1979,
+      "family": "Planning",
+      "idea": "System R enumerates candidate query access plans and uses cost estimates.",
+      "url": "https://research.ibm.com/publications/access-path-selection-in-a-relational-database-management-system",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "collection",
+      "title": "Searching Distributed Collections with Inference Networks",
+      "venue": "SIGIR",
+      "year": 1995,
+      "family": "Routing",
+      "idea": "CORI-style distributed collection selection: first select promising collections, then search locally.",
+      "url": "https://doi.org/10.1145/215206.215328",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "rrf",
+      "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+      "venue": "SIGIR",
+      "year": 2009,
+      "family": "Fusion",
+      "idea": "Fuse independent ranking lists with a rank-based reciprocal score.",
+      "url": "https://doi.org/10.1145/1571941.1572114",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "colbert",
+      "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction",
+      "venue": "SIGIR",
+      "year": 2020,
+      "family": "Retrieval",
+      "idea": "Token-level late interaction separates candidate search from detailed matching.",
+      "url": "https://doi.org/10.1145/3397271.3401075",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "splade",
+      "title": "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
+      "venue": "SIGIR",
+      "year": 2021,
+      "family": "Retrieval",
+      "idea": "Learn sparse lexical expansion for inverted-index-style search.",
+      "url": "https://doi.org/10.1145/3404835.3463098",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "bao",
+      "title": "Bao: Making Learned Query Optimization Practical",
+      "venue": "SIGMOD",
+      "year": 2021,
+      "family": "Planning",
+      "idea": "Contextual bandit chooses query-optimizer hints/plan families under DB workloads.",
+      "url": "https://doi.org/10.1145/3448016.3452838",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "neo",
+      "title": "Neo: A Learned Query Optimizer",
+      "venue": "PVLDB",
+      "year": 2019,
+      "family": "Planning",
+      "idea": "Learn query plan cost and search strategies.",
+      "url": "https://www.vldb.org/pvldb/vol12/p1705-marcus.pdf",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "learnedindex",
+      "title": "The Case for Learned Index Structures",
+      "venue": "SIGMOD",
+      "year": 2018,
+      "family": "Indexing",
+      "idea": "Replace simple key-to-position interpolation with a trained model.",
+      "url": "https://research.google/pubs/the-case-for-learned-index-structures/",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "alex",
+      "title": "ALEX: An Updatable Adaptive Learned Index",
+      "venue": "SIGMOD",
+      "year": 2020,
+      "family": "Indexing",
+      "idea": "Adapt index model/layout as ordered-key distributions change.",
+      "url": "https://www.microsoft.com/en-us/research/?p=649434",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "diskann",
+      "title": "DiskANN: Fast Accurate Billion-Point Nearest Neighbor Search on a Single Node",
+      "venue": "NeurIPS",
+      "year": 2019,
+      "family": "Indexing",
+      "idea": "Disk-resident proximity graph for large-scale approximate nearest-neighbor search.",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "hnsw",
+      "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+      "venue": "IEEE TPAMI journal",
+      "year": 2020,
+      "family": "Indexing",
+      "idea": "Approximate nearest-neighbor graph search; no universal logarithmic time bound.",
+      "url": "https://doi.org/10.1109/TPAMI.2018.2889473",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "lruk",
+      "title": "The LRU-K Page Replacement Algorithm for Database Disk Buffering",
+      "venue": "SIGMOD",
+      "year": 1993,
+      "family": "Caching",
+      "idea": "Eviction decisions use history of the last K references.",
+      "url": "https://doi.org/10.1145/170035.170081",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "arc",
+      "title": "ARC: A Self-Tuning, Low-Overhead Replacement Cache",
+      "venue": "USENIX FAST",
+      "year": 2003,
+      "family": "Caching",
+      "idea": "Adaptive cache replacement balances recency and frequency.",
+      "url": "https://www.usenix.org/conference/fast-03/arc-self-tuning-low-overhead-replacement-cache",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "zookeeper",
+      "title": "ZooKeeper: Wait-free Coordination for Internet-Scale Systems",
+      "venue": "USENIX ATC",
+      "year": 2010,
+      "family": "Coordination",
+      "idea": "Coordination service with ordered updates and distributed state.",
+      "url": "https://www.usenix.org/conference/usenix-atc-10/zookeeper-wait-free-coordination-internet-scale-systems",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "provenance",
+      "title": "Why and Where: A Characterization of Data Provenance",
+      "venue": "ICDT",
+      "year": 2001,
+      "family": "Governance",
+      "idea": "Formalize which source data contributes to an output and where values came from.",
+      "url": "https://doi.org/10.1007/3-540-44503-X_20",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "hammer",
+      "title": "HAMMER: An Automatic RAG Tuning System via Hierarchical Memory-Guided Monte Carlo Tree Search",
+      "venue": "SIGMOD",
+      "year": 2026,
+      "family": "Planning",
+      "idea": "Tune RAG pipeline configurations automatically with hierarchical memory-guided search.",
+      "url": "https://2026.sigmod.org/sigmod_papers.shtml",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "hire",
+      "title": "HIRE: A Hybrid Learned Index for Mixed Workloads",
+      "venue": "SIGMOD",
+      "year": 2026,
+      "family": "Indexing",
+      "idea": "Hybrid learned indexes with updates and latency constraints.",
+      "url": "https://doi.org/10.1145/3786657",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "curator",
+      "title": "Curator: Efficient Vector Search with Low-Selectivity Filters",
+      "venue": "SIGMOD",
+      "year": 2026,
+      "family": "Indexing",
+      "idea": "Approximate vector search under restrictive structured filters.",
+      "url": "https://2026.sigmod.org/sigmod_papers.shtml",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "honeybee",
+      "title": "HONEYBEE: Role-Based Access Control for Vector Databases via Dynamic Partitioning",
+      "venue": "SIGMOD",
+      "year": 2026,
+      "family": "Governance",
+      "idea": "Apply role-based access restrictions to vector retrieval with partitioned data.",
+      "url": "https://2026.sigmod.org/sigmod_papers.shtml",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "ppr",
+      "title": "Scaling Personalized Web Search",
+      "venue": "WWW",
+      "year": 2003,
+      "family": "Graph",
+      "idea": "Personalized PageRank-based scoring with user-specific bias and graph walk.",
+      "url": "https://doi.org/10.1145/775152.775191",
+      "level": "peer-reviewed"
+    },
+    {
+      "id": "mvcc",
+      "title": "The Design of the POSTGRES Storage System",
+      "venue": "VLDB",
+      "year": 1987,
+      "family": "Versioning",
+      "idea": "Historical versions/time-travel semantics as data-management primitives.",
+      "url": "https://www.vldb.org/conf/1987/P289.PDF",
+      "level": "peer-reviewed"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "m1",
+      "cluster": "retrieval",
+      "agent": [
+        "selfrag",
+        "adamem",
+        "assomem"
+      ],
+      "prior": [
+        "systemr",
+        "bao"
+      ],
+      "match": "strong",
+      "shared": "Select a plan/policy conditioned on the incoming request.",
+      "different": "Agent actions alter language reasoning and evidence correctness; DB plan selection preserves SQL semantics.",
+      "experiment": "Best fixed retrieval stack vs cost-aware query router, identical corpus/model/budget."
+    },
+    {
+      "id": "m2",
+      "cluster": "adaptive",
+      "agent": [
+        "memoryr1",
+        "agemem",
+        "atommemrl",
+        "memagentpreprint"
+      ],
+      "prior": [
+        "bao",
+        "neo"
+      ],
+      "match": "analogy",
+      "shared": "Both learn a policy over discrete system choices.",
+      "different": "Memory CRUD affects future agent state, not just one read's execution latency.",
+      "experiment": "Train write and read decisions separately; evaluate future-query leakage, utility and regret."
+    },
+    {
+      "id": "m3",
+      "cluster": "retrieval",
+      "agent": [
+        "hipporag"
+      ],
+      "prior": [
+        "ppr"
+      ],
+      "match": "direct",
+      "shared": "Personalized graph traversal/relevance propagation is a reused primitive.",
+      "different": "HippoRAG directly reuses Personalized PageRank but its graph is populated from LLM-extracted entities, which can be incomplete or wrong. AssoMem is related graph retrieval but is not asserted to run PPR.",
+      "experiment": "Graph enabled vs disabled; hold graph construction constant when comparing PPR variants."
+    },
+    {
+      "id": "m4",
+      "cluster": "retrieval",
+      "agent": [
+        "hipporag",
+        "memora",
+        "atommemfacts"
+      ],
+      "prior": [
+        "colbert",
+        "splade",
+        "rrf"
+      ],
+      "match": "strong",
+      "shared": "Evidence retrieval combines lexical, semantic and graph/multi-view signals.",
+      "different": "Rank fusion does not guarantee multi-hop evidence completeness.",
+      "experiment": "BM25/dense/RRF/graph ablation at fixed top 10 and top 15 evidence budget."
+    },
+    {
+      "id": "m5",
+      "cluster": "hierarchy",
+      "agent": [
+        "raptor",
+        "lightmem",
+        "linkedinhltm"
+      ],
+      "prior": [
+        "lruk",
+        "arc"
+      ],
+      "match": "analogy",
+      "shared": "Both allocate attention/storage according to expected utility and cost.",
+      "different": "Hierarchical summarization changes content; ARC changes which unchanged objects reside in cache.",
+      "experiment": "Measure summary-induced forgetting separately from cache misses and p95 latency."
+    },
+    {
+      "id": "m6",
+      "cluster": "hierarchy",
+      "agent": [
+        "memoryos",
+        "lightmem"
+      ],
+      "prior": [
+        "lruk",
+        "arc"
+      ],
+      "match": "strong",
+      "shared": "Hot/cold memory and adaptive admission/eviction are established cache families.",
+      "different": "A selected episodic memory affects answer quality, not solely future cache hits.",
+      "experiment": "ARC/LRU-K-style utility cache vs simple recency under equal tokens/bytes."
+    },
+    {
+      "id": "m7",
+      "cluster": "communication",
+      "agent": [
+        "collabmem",
+        "agentselect"
+      ],
+      "prior": [
+        "collection"
+      ],
+      "match": "strong",
+      "shared": "Select which resource/agent is likely to contain relevant knowledge before deeper search.",
+      "different": "Agents can act, negotiate and refuse; collections are passive document sets.",
+      "experiment": "Top-m agent recall, useful-owner coverage, message/token savings, failure-to-route."
+    },
+    {
+      "id": "m8",
+      "cluster": "communication",
+      "agent": [
+        "agentprune",
+        "agentdropout"
+      ],
+      "prior": [
+        "collection",
+        "zookeeper"
+      ],
+      "match": "analogy",
+      "shared": "Selective fan-out avoids irrelevant destinations.",
+      "different": "Edge pruning alters dialogue topology; ZooKeeper handles distributed coordination state, not semantic expertise.",
+      "experiment": "Pruning vs collection-selection vs broadcast with controlled expertise overlap."
+    },
+    {
+      "id": "m9",
+      "cluster": "communication",
+      "agent": [
+        "metagpt",
+        "chatdev"
+      ],
+      "prior": [
+        "zookeeper"
+      ],
+      "match": "analogy",
+      "shared": "Both decompose coordination into roles and explicit handoffs.",
+      "different": "Neither claims ZooKeeper consensus, ordering guarantees or fault tolerance.",
+      "experiment": "Perturb delayed messages and missing participants; evaluate failure recovery."
+    },
+    {
+      "id": "m10",
+      "cluster": "governance",
+      "agent": [
+        "shardmemo"
+      ],
+      "prior": [
+        "honeybee",
+        "curator"
+      ],
+      "match": "strong",
+      "shared": "Hard role/scope filters constrain vector retrieval before ranking.",
+      "different": "LLM agents add delegated authority and implicit information leakage.",
+      "experiment": "Filter-before-route vs filter-after-retrieve; use CIMemories privacy tasks to test forbidden disclosures and permissible Recall@10."
+    },
+    {
+      "id": "m11",
+      "cluster": "governance",
+      "agent": [
+        "helm",
+        "linkedinhltm"
+      ],
+      "prior": [
+        "provenance"
+      ],
+      "match": "strong",
+      "shared": "Track source lineage and use it to justify returned evidence.",
+      "different": "Generated summaries may invent unsupported claims; provenance is necessary but insufficient.",
+      "experiment": "Stale/retracted sources and contradictory updates with auditable lineages."
+    },
+    {
+      "id": "m12",
+      "cluster": "write",
+      "agent": [
+        "mem0",
+        "vikingmem",
+        "amem"
+      ],
+      "prior": [
+        "mvcc",
+        "provenance"
+      ],
+      "match": "analogy",
+      "shared": "Retain historical events, record updates and source information.",
+      "different": "Append-only textual facts do not automatically implement ACID or MVCC guarantees.",
+      "experiment": "Fact correction test: can system answer both current and as-of-date queries?"
+    },
+    {
+      "id": "m13",
+      "cluster": "hierarchy",
+      "agent": [
+        "vikingmem",
+        "linkedinhltm",
+        "memforestpreprint"
+      ],
+      "prior": [
+        "alex",
+        "hire"
+      ],
+      "match": "analogy",
+      "shared": "Memory/index structure can change with updates and query distribution.",
+      "different": "Learned index papers predict key positions; memory papers infer semantic representations.",
+      "experiment": "Measure update-to-queryable time, rebuild cost and evidence freshness."
+    },
+    {
+      "id": "m14",
+      "cluster": "retrieval",
+      "agent": [
+        "shardmemo",
+        "assomem"
+      ],
+      "prior": [
+        "curator",
+        "hnsw",
+        "diskann"
+      ],
+      "match": "strong",
+      "shared": "Combine ANN with structured filters and multiple candidate scopes.",
+      "different": "The role/shard predicate must be a semantic security contract, not a probabilistic guess.",
+      "experiment": "Exact prefilter vs ANN postfilter under equal admissible recall and latency."
+    },
+    {
+      "id": "m15",
+      "cluster": "adaptive",
+      "agent": [
+        "selfrag",
+        "flare",
+        "ircor"
+      ],
+      "prior": [
+        "systemr",
+        "hammer"
+      ],
+      "match": "strong",
+      "shared": "Condition retrieval effort and sequence on incoming uncertainty or task needs.",
+      "different": "Intermediate natural-language reasoning can drift, unlike deterministic query plans.",
+      "experiment": "Single-shot RAG vs stepwise query planning vs learned budgeting."
+    },
+    {
+      "id": "m16",
+      "cluster": "benchmark",
+      "agent": [
+        "longmemeval",
+        "memoryarena",
+        "memoryagentbench",
+        "locomo",
+        "collabmem"
+      ],
+      "prior": [
+        "systemr",
+        "collection"
+      ],
+      "match": "analogy",
+      "shared": "Both fields require controlled workloads, cost and failure measurements.",
+      "different": "Benchmarks define a different task; there is no one-to-one algorithmic equivalence.",
+      "experiment": "Report retrieval success, answer accuracy, stale memory and routing correctness separately."
+    },
+    {
+      "id": "m17",
+      "cluster": "communication",
+      "agent": [
+        "collabmem",
+        "agentselect",
+        "memma"
+      ],
+      "prior": [
+        "collection",
+        "rrf"
+      ],
+      "match": "strong",
+      "shared": "Treat agent ownership as resource ranking and combine evidence from selected sources.",
+      "different": "Privacy, cooperation, conflicts and credit assignment remain agent-native.",
+      "experiment": "Use soft routing with a hard access mask and per-agent evidence trace."
+    },
+    {
+      "id": "m18",
+      "cluster": "adaptive",
+      "agent": [
+        "memagentpreprint",
+        "adamem",
+        "shardmemo"
+      ],
+      "prior": [
+        "bao",
+        "hammer",
+        "collection"
+      ],
+      "match": "strong",
+      "shared": "Heterogeneous providers are selected adaptively rather than always queried.",
+      "different": "Already heavily explored in 2026; novelty requires a new constraint or demonstrable effect.",
+      "experiment": "Oracle routing headroom minus best fixed configuration, plus routing overhead."
+    }
+  ],
+  "glossary": [
+    [
+      "Agent memory",
+      "A persistent store of facts, episodes or strategies that an agent may use after the original context disappears."
+    ],
+    [
+      "Memory write path",
+      "How raw interaction becomes an indexed, updated, versioned or summarized memory record."
+    ],
+    [
+      "Retrieval path",
+      "A way to find candidate memories: dense vector, sparse term match, graph, time or metadata."
+    ],
+    [
+      "Query optimizer / planner",
+      "A component that chooses which retrieval path(s) to use and how much effort to allocate."
+    ],
+    [
+      "Agent directory",
+      "A catalog of which agents can answer which categories or hold which knowledge."
+    ],
+    [
+      "Recall@K",
+      "The fraction of relevant gold evidence items found in the top K retrieved results; not answer accuracy."
+    ],
+    [
+      "Oracle headroom",
+      "The performance gap between the best global fixed setting and an unrealistically perfect per-query chooser."
+    ],
+    [
+      "Provenance",
+      "Information about which inputs and transformations justify a retrieved fact or answer."
+    ],
+    [
+      "Filtered ANN",
+      "Nearest-neighbor search restricted to records that satisfy hard predicates such as ownership or time."
+    ],
+    [
+      "RRF",
+      "Reciprocal Rank Fusion: combine several rank-ordered lists without requiring comparable raw scores."
+    ],
+    [
+      "Hot/cold cache",
+      "Tiered storage: frequently useful items live in a faster/smaller tier while less-used history lives elsewhere."
+    ],
+    [
+      "Exact match versus analogy",
+      "Direct = a reused algorithm; strong = same operational decision; analogy = a related systems intuition, not the same algorithm."
+    ]
+  ]
+}

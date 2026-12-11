@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="description" content="A first-principles guide to world models: JEPA, latent prediction, physical understanding, action-conditioned dynamics, model-predictive control, uncertainty and research directions.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ramforzero.github.io/explainer/worldmodels/">
+  <title>World Models: Understanding Intelligence Through Yann LeCun's Perspective</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14264f;
+      --ink-2: #263a61;
+      --muted: #62718a;
+      --paper: #f5f7fc;
+      --white: #fff;
+      --blue: #1648a7;
+      --blue-2: #dfe9ff;
+      --teal: #1c766e;
+      --teal-pale: #e4f2ef;
+      --amber: #a76d22;
+      --amber-pale: #fbf0dc;
+      --red: #9a4c45;
+      --line: #d8e0ef;
+      --line-strong: #bdcbe1;
+      --radius: 15px;
+      --shadow: 0 12px 34px rgba(27, 48, 87, .055);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.68; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:hover { color: #0d347e; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #c18a37; outline-offset: 3px; }
+    button, input { font: inherit; }
+    .skip-link { position: absolute; top: -60px; left: 12px; z-index: 10; padding: 9px 13px; border-radius: 7px; background: #fff; color: var(--ink); }
+    .skip-link:focus { top: 10px; }
+    .site-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; padding: 10px max(4vw, 20px); border-bottom: 1px solid rgba(189,203,225,.72); background: rgba(245,247,252,.94); backdrop-filter: blur(12px); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #aebfe0; border-radius: 10px; background: #e8efff; color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: -.06em; }
+    .brand strong, .brand small { display: block; line-height: 1.25; }
+    .brand strong { font-size: 12px; letter-spacing: .04em; }
+    .brand small { margin-top: 2px; color: #73819a; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 2.3vw, 26px); }
+    .site-nav a { color: #526481; font-size: 11px; font-weight: 650; text-decoration: none; }
+    .site-nav a:hover { color: var(--blue); }
+    main { width: min(1220px, calc(100% - 48px)); margin: 0 auto; }
+    .breadcrumbs { margin: 26px 0 15px; color: #8390a5; font-size: 11px; }
+    .breadcrumbs a { color: #617390; text-decoration: none; }
+    .hero { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 58px); border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(122deg, #fff 0%, #f8faff 63%, #eaf1ff 100%); box-shadow: var(--shadow); }
+    .hero::after { position: absolute; right: -72px; bottom: -130px; width: 380px; height: 380px; border: 1px solid rgba(22,72,167,.12); border-radius: 50%; box-shadow: 0 0 0 32px rgba(22,72,167,.025), 0 0 0 68px rgba(22,72,167,.02); content: ""; pointer-events: none; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #d1a15a; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    h1 { position: relative; z-index: 1; max-width: 900px; margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.45rem, 6.5vw, 5.2rem); font-weight: 400; letter-spacing: -.064em; line-height: 1.015; }
+    .hero-deck { position: relative; z-index: 1; max-width: 790px; margin: 21px 0 0; color: #586985; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.65; }
+    .hero-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
+    .pill { display: inline-flex; align-items: center; padding: 5px 9px; border: 1px solid #d9e2f1; border-radius: 999px; background: rgba(255,255,255,.82); color: #5d6e8a; font-size: 10px; font-weight: 650; }
+    .status-note { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; align-items: start; margin: 20px 0 30px; padding: 17px 19px; border: 1px solid #e4d9bf; border-radius: 12px; background: #fffaf0; }
+    .status-icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--amber-pale); color: var(--amber); font-weight: 800; }
+    .status-note p { margin: 0; color: #6b604b; font-size: 12px; line-height: 1.7; }
+    .status-note strong { color: #453b2b; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; color: #746b5b; font-size: 10px; }
+    .legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+    .legend .proposal i { background: var(--blue); }
+    .legend .hypothesis i { background: var(--amber); }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 5vw, 65px); align-items: start; }
+    .toc { position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow: auto; padding: 16px 14px 18px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.78); }
+    .toc h2 { margin: 0 0 10px; color: #63728b; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+    .toc li { counter-increment: toc; }
+    .toc a { display: grid; grid-template-columns: 21px minmax(0,1fr); gap: 5px; padding: 6px 7px; border-radius: 6px; color: #60708b; font-size: 10px; line-height: 1.35; text-decoration: none; }
+    .toc a::before { color: #a1aec1; content: counter(toc, decimal-leading-zero); font-variant-numeric: tabular-nums; }
+    .toc a:hover { background: #edf2fc; color: var(--blue); }
+    .toc .sub { padding-left: 28px; color: #7d8aa0; font-size: 9px; }
+    article { min-width: 0; padding-bottom: 70px; }
+    .section { padding: 28px 0 30px; border-top: 1px solid var(--line); scroll-margin-top: 85px; }
+    .section:first-child { padding-top: 8px; border-top: 0; }
+    .section-kicker { margin: 0 0 8px; color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h2.section-title { margin: 0 0 14px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3.2vw, 2.45rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.13; }
+    h3 { margin: 24px 0 8px; color: #21375e; font-size: 16px; line-height: 1.35; }
+    h4 { margin: 18px 0 6px; color: #30466b; font-size: 13px; }
+    p { margin: 10px 0; }
+    .lead { color: #455a7b; font-size: 16px; line-height: 1.75; }
+    .muted { color: var(--muted); }
+    .small { color: var(--muted); font-size: 11px; }
+    .equation { overflow-x: auto; margin: 17px 0; padding: 15px 18px; border: 1px solid #dbe4f3; border-radius: 10px; background: #f8faff; color: #173a78; font-family: Georgia, "Times New Roman", serif; font-size: clamp(15px, 2vw, 20px); text-align: center; white-space: nowrap; }
+    .equation small { display: block; margin-top: 7px; color: #6d7d98; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10px; white-space: normal; }
+    .callout { margin: 17px 0; padding: 14px 17px; border-left: 3px solid var(--blue); border-radius: 0 9px 9px 0; background: #edf3ff; color: #415678; font-size: 12px; }
+    .callout strong { color: #213d72; }
+    .callout.teal { border-color: var(--teal); background: #eaf5f2; color: #456c68; }
+    .callout.amber { border-color: #c18a37; background: #fff7e8; color: #75603e; }
+    .grid2, .grid3 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 16px 0; }
+    .grid3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .card { min-width: 0; padding: 15px 16px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .card h3, .card h4 { margin-top: 0; }
+    .card p:last-child { margin-bottom: 0; }
+    .card p, .card li { color: #62718a; font-size: 12px; }
+    .card .label { display: inline-block; margin-bottom: 8px; color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .diagram { overflow: hidden; margin: 17px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .diagram svg { display: block; width: 100%; height: auto; }
+    .diagram figcaption { margin: 9px 5px 2px; color: #78869d; font-size: 10px; line-height: 1.55; }
+    .diagram .node { fill: #f5f8ff; stroke: #aebfe0; stroke-width: 1.4; }
+    .diagram .node-blue { fill: #eaf0ff; stroke: #6e91d1; stroke-width: 1.4; }
+    .diagram .node-teal { fill: #e8f4f1; stroke: #6fa99f; stroke-width: 1.4; }
+    .diagram .node-amber { fill: #fff5e3; stroke: #d6b271; stroke-width: 1.4; }
+    .diagram .arrow { stroke: #617da9; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+    .diagram .arrow-dash { stroke: #9b8a68; stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrowAmber); }
+    .diagram text { fill: #253b64; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; }
+    .diagram .tiny { fill: #687995; font-size: 9px; }
+    .diagram .bold { font-weight: 750; }
+    .scroll-table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.55; }
+    th, td { min-width: 105px; padding: 10px 11px; border-bottom: 1px solid #e8edf5; text-align: left; vertical-align: top; }
+    th { background: #edf2fb; color: #334a70; font-size: 10px; font-weight: 800; }
+    td { color: #5d6e87; }
+    tr:last-child td { border-bottom: 0; }
+    td strong { color: #2b4269; }
+    .tag { display: inline-block; margin: 2px 3px 2px 0; padding: 3px 7px; border-radius: 4px; background: #eef2f8; color: #64748a; font-size: 9px; font-weight: 700; }
+    .tag.demo { background: #e4f2ef; color: #236c62; }
+    .tag.proposal { background: #e8efff; color: #2754a0; }
+    .tag.hyp { background: #fff1d8; color: #8c6425; }
+    ol, ul { padding-left: 1.25rem; }
+    li { margin: 5px 0; }
+    .steps { display: grid; gap: 8px; margin: 16px 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; margin: 0; color: #586b88; font-size: 12px; }
+    .steps li::before { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #cbd8ed; border-radius: 50%; background: #f1f5fd; color: var(--blue); content: counter(step); counter-increment: step; font-size: 10px; font-weight: 800; }
+    .research-card { margin: 12px 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .research-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+    .research-card p { color: #5e6f89; font-size: 12px; }
+    .research-card .test { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e9eef6; }
+    .reading-list { display: grid; gap: 10px; margin: 16px 0; padding: 0; list-style: none; }
+    .reading-list li { margin: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .reading-list strong { color: #293f67; }
+    .reading-list p { margin: 5px 0 0; color: #697892; font-size: 11px; }
+    .reading-list .links { margin-top: 6px; font-size: 10px; }
+    details { margin: 11px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    summary { color: #2d456d; cursor: pointer; font-size: 12px; font-weight: 750; }
+    details p { color: #64748b; font-size: 11px; }
+    .demo { margin: 18px 0; padding: 18px; border: 1px solid #cfdbef; border-radius: 13px; background: linear-gradient(140deg,#fff,#f3f7ff); }
+    .demo h3 { margin: 0 0 6px; }
+    .demo p { color: #65748d; font-size: 11px; }
+    .slider-row { display: grid; grid-template-columns: minmax(0,1fr) 48px; gap: 14px; align-items: center; margin: 14px 0; }
+    .slider-row label { color: #435a7d; font-size: 11px; font-weight: 700; }
+    .slider-row input { width: 100%; accent-color: var(--blue); }
+    .slider-row output { color: var(--blue); font-variant-numeric: tabular-nums; font-weight: 800; text-align: right; }
+    .candidate-list { display: grid; gap: 7px; }
+    .candidate { display: grid; grid-template-columns: 22px minmax(75px,1fr) minmax(90px,1.7fr) 58px; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e1e8f3; border-radius: 7px; background: #fff; color: #5c6d87; font-size: 10px; }
+    .candidate.best { border-color: #75a99f; background: #edf7f4; color: #275e57; }
+    .candidate .letter { font-weight: 850; }
+    .bar-track { height: 7px; overflow: hidden; border-radius: 10px; background: #edf1f7; }
+    .bar-fill { height: 100%; border-radius: 10px; background: #8da5d3; transition: width .15s ease; }
+    .candidate.best .bar-fill { background: #3d8d80; }
+    .candidate .score { font-variant-numeric: tabular-nums; text-align: right; }
+    .demo-result { margin-top: 10px; color: #2d5e56; font-size: 11px; font-weight: 750; }
+    .footnote { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: #8290a4; font-size: 10px; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 30px; padding: 22px 0 34px; border-top: 1px solid var(--line); color: #8794a8; font-size: 10px; }
+    footer a { color: #64799b; }
+    @media (max-width: 900px) {
+      main { width: min(100% - 38px, 760px); }
+      .layout { grid-template-columns: 1fr; gap: 16px; }
+      .toc { position: static; max-height: none; padding: 12px; }
+      .toc ol { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px 6px; }
+      .toc .sub { display: none; }
+      .grid3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 580px) {
+      .site-head { min-height: 58px; padding: 9px 15px; }
+      .brand small { display: none; }
+      .site-nav { gap: 11px; }
+      .site-nav a { font-size: 10px; }
+      main { width: calc(100% - 30px); }
+      .breadcrumbs { margin-top: 18px; }
+      .hero { padding: 26px 21px 29px; border-radius: 16px; }
+      .hero::after { right: -220px; }
+      h1 { font-size: clamp(2.3rem, 12vw, 3.6rem); }
+      .hero-deck { font-size: 14px; }
+      .status-note { padding: 13px; }
+      .toc ol { grid-template-columns: 1fr 1fr; }
+      .toc a { font-size: 9px; }
+      .section { padding: 23px 0 24px; }
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      .diagram { padding: 6px; }
+      .diagram figcaption { margin: 8px; }
+      .candidate { grid-template-columns: 18px minmax(60px,.8fr) minmax(70px,1fr) 48px; gap: 5px; padding: 7px 6px; font-size: 9px; }
+      .slider-row { grid-template-columns: minmax(0,1fr) 40px; }
+      .reading-list li { padding: 12px; }
+      footer { padding-bottom: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="RamForZero home">
+      <span class="brand-mark">R<span>0</span></span>
+      <span><strong>RAMFORZERO</strong><small>Research notes &amp; explainers</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/ramblings/">Ramblings</a>
+      <a href="/research/">Research</a>
+      <a href="/explainer/">Explainer</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="breadcrumbs"><a href="/">Home</a> / <a href="/explainer/">Explainer</a> / World Models</p>
+    <header class="hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> First principles · Research guide · December 2026</p>
+      <h1>World Models: Understanding Intelligence Through Yann LeCun's Perspective</h1>
+      <p class="hero-deck">How can an intelligent system build an internal model of the world, anticipate what its actions will do, and plan before acting? Start with predictive representations, then connect them to physical dynamics, uncertainty and closed-loop control.</p>
+      <div class="hero-meta" aria-label="Topics covered">
+        <span class="pill">JEPA &amp; latent prediction</span>
+        <span class="pill">Physical reasoning</span>
+        <span class="pill">Model-predictive control</span>
+        <span class="pill">Uncertainty</span>
+        <span class="pill">Research agenda</span>
+      </div>
+    </header>
+
+    <aside class="status-note" aria-label="How to read research claims">
+      <span class="status-icon" aria-hidden="true">i</span>
+      <div>
+        <p><strong>Keep three kinds of claim separate.</strong> LeCun's autonomous-intelligence architecture is a research proposal, not a completed system. JEPA, V-JEPA 2, DINO-WM, Dreamer and other papers demonstrate specific components on defined tasks. The research directions below—including uncertainty-aware latent planning—are hypotheses to test, not established results.</p>
+        <div class="legend" aria-label="Evidence labels">
+          <span><i></i> Demonstrated in a paper</span>
+          <span class="proposal"><i></i> Proposed architecture</span>
+          <span class="hypothesis"><i></i> Open hypothesis</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#what">What is a world model?</a></li>
+          <li><a href="#why">Why anticipate the world?</a></li>
+          <li><a href="#pixels-latents">Pixels vs latent prediction</a></li>
+          <li><a href="#jepa">JEPA from first principles</a></li>
+          <li><a href="#architecture">LeCun's architecture</a></li>
+          <li><a href="#actions">Action-conditioned models</a></li>
+          <li><a href="#vjepa">V-JEPA and V-JEPA 2</a></li>
+          <li><a href="#mpc">Planning and MPC</a></li>
+          <li><a href="#limits">Current limitations</a></li>
+          <li><a href="#causality">Causality &amp; futures</a></li>
+          <li><a href="#uncertainty">Uncertainty-aware prediction</a></li>
+          <li><a href="#hierarchy">Hierarchy &amp; modalities</a></li>
+          <li><a href="#comparisons">Research approaches compared</a></li>
+          <li><a href="#evaluation">Benchmarks &amp; evaluation</a></li>
+          <li><a href="#agenda">Research programme</a></li>
+          <li><a href="#reading">Primary reading list</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <section class="section" id="what">
+          <p class="section-kicker">01 · The basic idea</p>
+          <h2 class="section-title">What is a world model?</h2>
+          <p class="lead">A world model is a learned internal model that predicts how task-relevant aspects of the world may change. It lets an agent ask “what would happen if I did this?” without having to perform every possible action in the real environment.</p>
+          <p>Imagine a robot looking at a cup near the edge of a table. A useful internal model does not need to reproduce every pixel in the room. It needs to represent facts that matter for the task: where the cup is, whether it is moving, what it is resting on, how it may respond to a push, and which actions could move it safely.</p>
+          <div class="equation">z<sub>t</sub> = E(o<sub>t</sub>) &nbsp;;&nbsp; &nbsp; ẑ<sub>t+1</sub> = F(z<sub>≤t</sub>, a<sub>≤t</sub>)
+            <small>o = observation (image, video or sensors); E = encoder; z = learned state; F = dynamics predictor; a = action; t = time.</small>
+          </div>
+          <p>The first expression turns an observation into a compact state representation. The second predicts a later representation from the history and actions. A stochastic model replaces a single prediction with a distribution over possible futures.</p>
+          <div class="grid2">
+            <div class="card"><span class="label">A state estimate</span><h3>What is happening now?</h3><p>Objects, surfaces, motion, contact, geometry, agent pose and other variables that are useful for the task.</p></div>
+            <div class="card"><span class="label">A predictive model</span><h3>What may happen next?</h3><p>How those variables could evolve under candidate actions, including uncertainty and unobserved factors.</p></div>
+          </div>
+          <div class="callout"><strong>Important distinction:</strong> A video predictor is not automatically a useful world model. A model earns that role when its internal predictions preserve the information needed for decisions, not merely when its generated frames look plausible.</div>
+        </section>
+
+        <section class="section" id="why">
+          <p class="section-kicker">02 · Why prediction matters</p>
+          <h2 class="section-title">Why should intelligence anticipate the world?</h2>
+          <p>Many intelligent behaviours are easier when an agent can evaluate consequences before committing to an action. A person reaches for a glass while accounting for its weight, the table edge and the movement of nearby objects. The person does not need to try every possible trajectory first.</p>
+          <div class="grid3">
+            <div class="card"><span class="label">Perception</span><h3>Infer hidden state</h3><p>Combine incomplete observations with expectations about objects, motion and physical structure.</p></div>
+            <div class="card"><span class="label">Prediction</span><h3>Anticipate consequences</h3><p>Estimate how the scene changes under an action, including delayed effects and contact.</p></div>
+            <div class="card"><span class="label">Planning</span><h3>Compare alternatives</h3><p>Choose a sequence whose predicted outcomes satisfy a goal while avoiding unacceptable costs.</p></div>
+          </div>
+          <p>In <a href="https://openreview.net/forum?id=BZ5a1r-kVsf" target="_blank" rel="noopener noreferrer">A Path Towards Autonomous Machine Intelligence (LeCun, 2022)</a>, LeCun argues for systems that learn predictive models of the world and use them to plan. A central motivation is that passive observation can provide far more experience than trial-and-error interaction, while planning can reduce the number of real actions needed to reach a goal.</p>
+          <p>This is a research position, not a theorem that every form of intelligence must use one particular world-model architecture. Model-free policies, symbolic reasoning, search and learned simulators can all be useful. The question is which internal predictions improve a specified capability, under a fair data and compute budget.</p>
+        </section>
+
+        <section class="section" id="pixels-latents">
+          <p class="section-kicker">03 · What should be predicted?</p>
+          <h2 class="section-title">Pixel-space prediction versus latent-space prediction</h2>
+          <p>A camera records enormous detail. Much of it is irrelevant to a decision. If a robot is trying to push a block, the exact texture of the wall may not matter; the block's position, shape, contact and motion do.</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="pixelTitle pixelDesc">
+              <title id="pixelTitle">Pixel-space and latent-space prediction compared</title>
+              <desc id="pixelDesc">The pixel path encodes an image, predicts future pixels and reconstructs a frame. The latent path encodes observations, predicts a compact future representation and compares it with a target representation.</desc>
+              <defs>
+                <marker id="arrow-diagram1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#617da9" stroke-width="1.2"/></marker>
+                <marker id="arrowAmber-diagram1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#a78a57" stroke-width="1.2"/></marker>
+              </defs>
+              <text x="18" y="25" class="bold">PIXEL-SPACE / GENERATIVE</text>
+              <rect class="node" x="18" y="45" width="125" height="64" rx="9"/><text x="80" y="73" text-anchor="middle" class="bold">Observed</text><text x="80" y="89" text-anchor="middle">image xₜ</text>
+              <path class="arrow" d="M143 77 H178"/>
+              <rect class="node-blue" x="180" y="45" width="130" height="64" rx="9"/><text x="245" y="73" text-anchor="middle" class="bold">Encoder</text><text x="245" y="89" text-anchor="middle">zₜ</text>
+              <path class="arrow" d="M310 77 H344"/>
+              <rect class="node-blue" x="346" y="45" width="135" height="64" rx="9"/><text x="413" y="73" text-anchor="middle" class="bold">Dynamics /</text><text x="413" y="89" text-anchor="middle">decoder</text>
+              <path class="arrow" d="M481 77 H515"/>
+              <rect class="node-amber" x="517" y="45" width="135" height="64" rx="9"/><text x="584" y="73" text-anchor="middle" class="bold">Predicted</text><text x="584" y="89" text-anchor="middle">pixels x̂ₜ₊₁</text>
+              <text x="18" y="132" class="tiny">Training may penalize pixel reconstruction; a video diffusion model instead predicts a distribution over frames or video latents.</text>
+              <path d="M18 151 H738" stroke="#d9e2ef"/>
+              <text x="18" y="177" class="bold">LATENT-SPACE / JEPA-STYLE</text>
+              <rect class="node" x="18" y="195" width="125" height="64" rx="9"/><text x="80" y="223" text-anchor="middle" class="bold">Context</text><text x="80" y="239" text-anchor="middle">observation</text>
+              <path class="arrow" d="M143 227 H178"/>
+              <rect class="node-blue" x="180" y="195" width="130" height="64" rx="9"/><text x="245" y="223" text-anchor="middle" class="bold">Encoder</text><text x="245" y="239" text-anchor="middle">zₜ</text>
+              <path class="arrow" d="M310 227 H344"/>
+              <rect class="node-teal" x="346" y="195" width="135" height="64" rx="9"/><text x="413" y="223" text-anchor="middle" class="bold">Predictor</text><text x="413" y="239" text-anchor="middle">ẑₜ₊₁</text>
+              <path class="arrow" d="M481 227 H515"/>
+              <rect class="node-amber" x="517" y="195" width="135" height="64" rx="9"/><text x="584" y="223" text-anchor="middle" class="bold">Target</text><text x="584" y="239" text-anchor="middle">encoder zₜ₊₁</text>
+              <path class="arrow-dash" d="M584 259 V277 H413 V259"/>
+              <text x="499" y="292" text-anchor="middle" class="tiny">compare representations</text>
+            </svg>
+            <figcaption>Conceptual comparison. A latent predictor need not decode a future image during training. In a control setting, actions and state history must also condition the prediction.</figcaption>
+          </figure>
+          <div class="scroll-table">
+            <table>
+              <thead><tr><th>Question</th><th>Pixel / generative objective</th><th>Latent predictive objective</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Target</strong></td><td>Future pixels or compressed video latents.</td><td>Future or masked-region representations.</td></tr>
+                <tr><td><strong>What it must model</strong></td><td>Appearance, texture, lighting and motion details represented by the decoder.</td><td>Information retained by the learned representation.</td></tr>
+                <tr><td><strong>Potential advantage</strong></td><td>Produces inspectable frames; useful for visual simulation and generative tasks.</td><td>Can ignore unpredictable detail and focus capacity on task-relevant structure.</td></tr>
+                <tr><td><strong>Potential failure</strong></td><td>Can spend capacity on texture and still violate physical constraints.</td><td>Can discard a detail that later proves essential, or learn a representation that is easy to predict but poor for control.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Latent prediction is not automatically easier or more correct. The encoder decides what information survives. If it discards the contact point, object identity or a small obstacle, a planner cannot recover that information from the latent state.</p>
+        </section>
+
+        <section class="section" id="jepa">
+          <p class="section-kicker">04 · Joint-Embedding Predictive Architecture</p>
+          <h2 class="section-title">JEPA: encoders, predictors and target encoders</h2>
+          <p>JEPA means <strong>Joint-Embedding Predictive Architecture</strong>. It learns by predicting one representation from another rather than reconstructing every pixel. In the original I-JEPA setup, a context region of an image is used to predict the representations of several masked target regions in that same image.</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 345" role="img" aria-labelledby="jepaTitle jepaDesc">
+              <title id="jepaTitle">JEPA training architecture</title>
+              <desc id="jepaDesc">The context encoder and predictor are trainable. A slowly updated target encoder supplies detached target features. The prediction loss compares predicted target features with the target encoder outputs.</desc>
+              <defs>
+                <marker id="arrow-diagram2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#617da9" stroke-width="1.2"/></marker>
+                <marker id="arrowAmber-diagram2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#a78a57" stroke-width="1.2"/></marker>
+              </defs>
+              <rect class="node" x="18" y="44" width="126" height="65" rx="9"/><text x="81" y="71" text-anchor="middle" class="bold">Input image /</text><text x="81" y="88" text-anchor="middle">video</text>
+              <path class="arrow" d="M144 76 H179"/>
+              <rect class="node-blue" x="181" y="44" width="145" height="65" rx="9"/><text x="253" y="71" text-anchor="middle" class="bold">Context encoder</text><text x="253" y="88" text-anchor="middle">fθ (visible tokens)</text>
+              <path class="arrow" d="M326 76 H361"/>
+              <rect class="node-teal" x="363" y="44" width="145" height="65" rx="9"/><text x="435" y="71" text-anchor="middle" class="bold">Predictor</text><text x="435" y="88" text-anchor="middle">gφ (target positions)</text>
+              <path class="arrow" d="M508 76 H543"/>
+              <rect class="node-teal" x="545" y="44" width="190" height="65" rx="9"/><text x="640" y="71" text-anchor="middle" class="bold">Predicted target</text><text x="640" y="88" text-anchor="middle">representation ẑ</text>
+              <rect class="node" x="18" y="203" width="126" height="65" rx="9"/><text x="81" y="230" text-anchor="middle" class="bold">Same input</text><text x="81" y="247" text-anchor="middle">target regions</text>
+              <path class="arrow" d="M144 235 H179"/>
+              <rect class="node-amber" x="181" y="203" width="145" height="65" rx="9"/><text x="253" y="230" text-anchor="middle" class="bold">Target encoder</text><text x="253" y="247" text-anchor="middle">fθ̄ (no gradient)</text>
+              <path class="arrow" d="M326 235 H361"/>
+              <rect class="node-amber" x="363" y="203" width="145" height="65" rx="9"/><text x="435" y="230" text-anchor="middle" class="bold">Target features</text><text x="435" y="247" text-anchor="middle">stop-gradient z</text>
+              <path class="arrow-dash" d="M640 109 V152 H435 V203"/>
+              <path class="arrow" d="M508 235 H545"/>
+              <rect class="node-blue" x="547" y="203" width="188" height="65" rx="9"/><text x="641" y="230" text-anchor="middle" class="bold">Prediction loss</text><text x="641" y="247" text-anchor="middle">compare ẑ with z</text>
+              <path class="arrow-dash" d="M253 109 V151 H253 V203"/>
+              <text x="378" y="300" text-anchor="middle" class="tiny">Target encoder is updated slowly from the context encoder (EMA), not by backpropagation.</text>
+              <path class="arrow-dash" d="M253 268 V321 H253 V333"/>
+              <text x="265" y="334" class="tiny">θ̄ ← τ θ̄ + (1 − τ) θ</text>
+            </svg>
+            <figcaption>JEPA training schematic. For action-conditioned world modelling, actions, proprioception and temporal context are additional predictor inputs. The target may represent a later time or a masked region, depending on the method.</figcaption>
+          </figure>
+          <h3>What each component does</h3>
+          <ol>
+            <li><strong>Context encoder f<sub>θ</sub>:</strong> maps visible image/video tokens into a feature space.</li>
+            <li><strong>Target encoder f<sub>θ̄</sub>:</strong> maps target regions or future observations into the same feature space. In common JEPA recipes, its parameters are updated by an exponential moving average (EMA) of the context encoder.</li>
+            <li><strong>Predictor g<sub>φ</sub>:</strong> uses context features plus target positions, masks and—in action-conditioned variants—actions or state inputs to predict the target features.</li>
+            <li><strong>Prediction loss:</strong> compares predicted features with target features, often with a smooth-L1 or L2-style objective. The target branch is detached from gradient updates.</li>
+          </ol>
+          <div class="equation">L<sub>JEPA</sub> = d( g<sub>φ</sub>( f<sub>θ</sub>(x<sub>context</sub>), m ), stopgrad[ f<sub>θ̄</sub>(x<sub>target</sub>) ] )
+            <small>d = feature distance; m = target position or mask information; stopgrad = no gradient through the target branch.</small>
+          </div>
+          <h3>Why does it not simply collapse to a constant?</h3>
+          <p>A collapsed encoder would map every input to nearly the same vector. Then predicting any target would become trivial, but the representation would contain no useful information. JEPA training avoids the usual contrastive-negative requirement by using an asymmetric prediction task: the context branch is optimized to predict a slowly moving, detached target representation at specific locations.</p>
+          <p>In the released <a href="https://github.com/facebookresearch/ijepa/blob/main/src/train.py" target="_blank" rel="noopener noreferrer">I-JEPA training code</a>, the target encoder runs under <code>torch.no_grad()</code>, its outputs are layer-normalized, and its parameters are updated by a momentum rule after the optimizer step. This stabilizes the target while the online encoder and predictor learn. It is an empirical training recipe—not a general mathematical proof that every JEPA objective is immune to collapse.</p>
+          <div class="callout amber"><strong>Do not confuse JEPA variants.</strong> I-JEPA predicts masked regions within one image; V-JEPA predicts masked spatiotemporal video features; neither is automatically an action-conditioned dynamics model. A robot world model must learn how the scene changes when a chosen action is applied.</div>
+          <p>There are other anti-collapse designs. <a href="https://arxiv.org/abs/2603.19312v3" target="_blank" rel="noopener noreferrer">LeWorldModel (2026, v3)</a> reports stable end-to-end training from pixels using next-embedding prediction plus a Gaussian latent regularizer (SIGReg), without relying on an EMA target encoder. The mechanism is a design choice, not a definition of JEPA.</p>
+        </section>
+
+        <section class="section" id="architecture">
+          <p class="section-kicker">05 · The larger proposal</p>
+          <h2 class="section-title">LeCun's broader autonomous-intelligence architecture</h2>
+          <p>In <em>A Path Towards Autonomous Machine Intelligence</em>, LeCun proposes an architecture with several interacting components. A world model is central, but it is not the whole system: the agent also needs goals, costs, action selection and memory.</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 360" role="img" aria-labelledby="archTitle archDesc">
+              <title id="archTitle">LeCun's proposed autonomous intelligence architecture</title>
+              <desc id="archDesc">Perception feeds a world model. A configurator sets goals and constraints. The world model predicts possible futures for an actor, which selects actions. A cost module evaluates outcomes. Short-term memory supplies context.</desc>
+              <defs><marker id="arrow-diagram3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#617da9" stroke-width="1.2"/></marker></defs>
+              <rect class="node" x="22" y="35" width="145" height="64" rx="9"/><text x="94" y="62" text-anchor="middle" class="bold">Perception</text><text x="94" y="80" text-anchor="middle">sensory input</text>
+              <rect class="node-blue" x="219" y="35" width="160" height="64" rx="9"/><text x="299" y="62" text-anchor="middle" class="bold">World model</text><text x="299" y="80" text-anchor="middle">predictive state</text>
+              <rect class="node" x="22" y="151" width="145" height="64" rx="9"/><text x="94" y="178" text-anchor="middle" class="bold">Configurator</text><text x="94" y="196" text-anchor="middle">goal / constraints</text>
+              <rect class="node-teal" x="219" y="151" width="160" height="64" rx="9"/><text x="299" y="178" text-anchor="middle" class="bold">Actor</text><text x="299" y="196" text-anchor="middle">choose an action</text>
+              <rect class="node-amber" x="453" y="35" width="160" height="64" rx="9"/><text x="533" y="62" text-anchor="middle" class="bold">Cost module</text><text x="533" y="80" text-anchor="middle">goal / risk / value</text>
+              <rect class="node" x="453" y="151" width="160" height="64" rx="9"/><text x="533" y="178" text-anchor="middle" class="bold">Short-term memory</text><text x="533" y="196" text-anchor="middle">recent context</text>
+              <rect class="node" x="219" y="275" width="160" height="55" rx="9"/><text x="299" y="298" text-anchor="middle" class="bold">Environment</text><text x="299" y="315" text-anchor="middle">new observation</text>
+              <path class="arrow" d="M167 67 H219"/><path class="arrow" d="M379 67 H453"/><path class="arrow" d="M167 183 H219"/><path class="arrow" d="M299 99 V151"/><path class="arrow" d="M379 183 H453"/><path class="arrow" d="M533 151 V99"/><path class="arrow" d="M299 215 V275"/><path class="arrow" d="M219 302 H94 V99"/><path class="arrow" d="M453 183 H405 V67 H379"/>
+              <text x="391" y="25" class="tiny">predicted outcomes are evaluated</text>
+              <text x="392" y="350" class="tiny">conceptual flow, not a fixed implementation diagram</text>
+            </svg>
+            <figcaption>High-level interpretation of the 2022 proposal. The diagram is conceptual; the paper discusses alternative implementations and energy-based formulations.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Perception:</strong> converts sensor streams into internal representations.</li>
+            <li><strong>World model:</strong> predicts possible future states, including outcomes under candidate actions.</li>
+            <li><strong>Configurator:</strong> expresses the current task, goal or constraints.</li>
+            <li><strong>Cost module:</strong> scores predicted outcomes. The proposal discusses both intrinsic costs and learned critics.</li>
+            <li><strong>Actor:</strong> chooses actions that are expected to lead to acceptable outcomes.</li>
+            <li><strong>Short-term memory:</strong> preserves recent context needed to infer state and plan.</li>
+          </ul>
+          <p>The proposal also discusses hierarchical representations, energy-based models and learning from observation. It is a programme for research, not a single released model that already implements all of these components at human level. I-JEPA, V-JEPA and later control systems test parts of this broader idea.</p>
+        </section>
+
+        <section class="section" id="actions">
+          <p class="section-kicker">06 · From observing to acting</p>
+          <h2 class="section-title">Action-conditioned world models</h2>
+          <p>A passive video encoder can learn that a ball tends to move downward. A controllable world model must answer a different question: <em>given this current scene, what changes if the agent pushes the ball left, right or not at all?</em></p>
+          <div class="equation">p(z<sub>t+1</sub> | z<sub>t-k:t</sub>, a<sub>t-k:t</sub>)
+            <small>Predict a distribution over the next latent state, conditioned on recent states and the action history.</small>
+          </div>
+          <p>Actions may be robot joint commands, end-effector motion, gripper state, a game-controller input or a learned latent action. For physical tasks, proprioception—joint positions, velocities, gripper state and sometimes force or torque—is often important because a camera alone may not reveal the full state.</p>
+          <div class="grid2">
+            <div class="card"><span class="label">Action-free pretraining</span><h3>Learn visual structure</h3><p>Video can teach motion, object permanence and scene regularities without action labels. It provides useful initial representations but does not identify every controllable transition.</p></div>
+            <div class="card"><span class="label">Action-conditioned learning</span><h3>Learn controllable dynamics</h3><p>Pair observations with actions and later outcomes. The model can then compare the predicted consequences of different controls.</p></div>
+          </div>
+          <p>One can infer latent actions from video or use inverse dynamics to estimate which action might connect two observations. But inferred actions are not equivalent to measured robot commands: ambiguity in the camera, embodiment and contact can make the inverse problem underdetermined.</p>
+        </section>
+
+        <section class="section" id="vjepa">
+          <p class="section-kicker">07 · A concrete research line</p>
+          <h2 class="section-title">V-JEPA, V-JEPA 2 and the move toward physical control</h2>
+          <div class="scroll-table">
+            <table>
+              <thead><tr><th>System</th><th>Training signal</th><th>What the work demonstrates</th><th>What it does not establish</th></tr></thead>
+              <tbody>
+                <tr><td><strong>V-JEPA (2024)</strong></td><td>Masked spatiotemporal feature prediction from video.</td><td>Useful frozen visual representations for video and image tasks without pixel reconstruction or text supervision.</td><td>It is not by itself a robot action-conditioned planner.</td></tr>
+                <tr><td><strong>V-JEPA 2 (2025)</strong></td><td>Large-scale action-free video pretraining, then downstream prediction and robot post-training.</td><td>Strong video understanding and anticipation; a world model that can be conditioned on robot actions.</td><td>Passive internet video alone does not teach the full action-to-outcome mapping.</td></tr>
+                <tr><td><strong>V-JEPA 2-AC</strong></td><td>Action-conditioned predictor post-trained using robot trajectories and state/action signals.</td><td>Image-goal manipulation planning on a Franka arm, including transfer to new scenes without task-specific calibration in the reported setup.</td><td>It is not evidence of general-purpose physical intelligence across arbitrary robots and tasks.</td></tr>
+                <tr><td><strong>V-JEPA 2.1 (2026)</strong></td><td>Dense predictive loss, deep self-supervision and image/video tokenizers.</td><td>Improved dense and temporally consistent visual features; the paper reports gains on several anticipation, depth and robot evaluations.</td><td>It is a representation-learning advance, not a replacement for an action-conditioned planner.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>V-JEPA (Bardes et al., 2024) predicts features of masked video regions and reports that a frozen encoder transfers to multiple downstream tasks. The paper's key methodological point is that the training target is a representation, not a reconstructed frame.</p>
+          <p>V-JEPA 2 (Assran et al., 2025) scales action-free pretraining to more than one million hours of internet video and image data. Its V-JEPA 2-AC is an action-conditioned predictor post-trained using fewer than 62 hours of DROID robot videos. “Unlabeled” here does not mean action-free: the released predictor takes explicit action and state inputs (including robot-state/proprioceptive signals); the training setup is not passive video-only prediction. The paper evaluates image-goal reaching, grasping and pick-and-place on Franka arms. “Zero-shot” refers to transfer to the two tested deployment labs without collecting robot data there or using task-specific training/reward; it should not be read as zero robot data or universal transfer.</p>
+          <p>V-JEPA 2.1 (arXiv v3, 11 June 2026) adds dense predictive supervision at visible and masked tokens, deep self-supervision at intermediate layers, and multimodal tokenizers for images and video. Its authors report a 20-point gain in real-robot grasping success over V-JEPA 2-AC in their evaluation. That is a result on the reported grasping setup—not a general 20-point improvement across robotics.</p>
+          <div class="callout teal"><strong>Why this sequence matters:</strong> separate the representation question (“what can be learned from watching?”) from the control question (“what happens when I issue this action?”). The second requires action-grounded evidence and a planner or policy that uses it.</div>
+          <p>Primary sources: <a href="https://arxiv.org/abs/2404.08471" target="_blank" rel="noopener noreferrer">V-JEPA</a> · <a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">V-JEPA 2</a> · <a href="https://arxiv.org/abs/2603.14482v3" target="_blank" rel="noopener noreferrer">V-JEPA 2.1 v3</a> · <a href="https://github.com/facebookresearch/vjepa2" target="_blank" rel="noopener noreferrer">official code</a>.</p>
+        </section>
+
+        <section class="section" id="mpc">
+          <p class="section-kicker">08 · Predict, choose, act, repeat</p>
+          <h2 class="section-title">Model Predictive Control and planning</h2>
+          <p>A world model becomes useful for control when an agent can compare candidate action sequences. Model Predictive Control (MPC) repeatedly plans over a finite horizon, executes only the first part of the plan, observes the real environment again and replans.</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 270" role="img" aria-labelledby="mpcTitle mpcDesc">
+              <title id="mpcTitle">Closed-loop model predictive control</title>
+              <desc id="mpcDesc">The agent observes the environment, samples candidate action sequences, predicts their future latent states, scores them, executes the first action and observes again before replanning.</desc>
+              <defs><marker id="arrow-diagram4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#617da9" stroke-width="1.2"/></marker></defs>
+              <rect class="node" x="18" y="85" width="112" height="65" rx="9"/><text x="74" y="112" text-anchor="middle" class="bold">Observe</text><text x="74" y="130" text-anchor="middle">current state</text>
+              <path class="arrow" d="M130 117 H160"/>
+              <rect class="node-blue" x="162" y="85" width="128" height="65" rx="9"/><text x="226" y="112" text-anchor="middle" class="bold">Sample</text><text x="226" y="130" text-anchor="middle">action sequences</text>
+              <path class="arrow" d="M290 117 H320"/>
+              <rect class="node-teal" x="322" y="85" width="130" height="65" rx="9"/><text x="387" y="112" text-anchor="middle" class="bold">Roll out</text><text x="387" y="130" text-anchor="middle">world model</text>
+              <path class="arrow" d="M452 117 H482"/>
+              <rect class="node-amber" x="484" y="85" width="115" height="65" rx="9"/><text x="541" y="112" text-anchor="middle" class="bold">Score</text><text x="541" y="130" text-anchor="middle">cost / risk</text>
+              <path class="arrow" d="M599 117 H629"/>
+              <rect class="node" x="631" y="85" width="111" height="65" rx="9"/><text x="686" y="112" text-anchor="middle" class="bold">Execute</text><text x="686" y="130" text-anchor="middle">first action</text>
+              <path class="arrow" d="M686 150 V210 H74 V150"/>
+              <text x="380" y="231" text-anchor="middle" class="tiny">new observation closes the loop; the remaining plan is not trusted blindly</text>
+              <path d="M226 70 V40 H541 V70" stroke="#9b8a68" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+              <text x="384" y="29" text-anchor="middle" class="tiny">repeat for several optimization iterations</text>
+            </svg>
+            <figcaption>Closed-loop MPC. The model is used to rank possible futures; the real environment supplies the next observation and corrects model error.</figcaption>
+          </figure>
+          <div class="equation">a*<sub>t:t+H</sub> = arg min<sub>a</sub>  E[ Σ<sub>k=0</sub><sup>H</sup> c(ẑ<sub>t+k</sub>, a<sub>t+k</sub>) + c<sub>goal</sub>(ẑ<sub>t+H</sub>) ]
+            <small>H = planning horizon; c = step cost; cgoal = terminal goal cost. A risk-sensitive version also penalizes uncertain or unsafe futures.</small>
+          </div>
+          <p><strong>Cross-Entropy Method (CEM)</strong> is a common sampling-based planner. It samples many action sequences from a distribution, rolls them through the model, keeps the best-performing “elite” sequences, and refits the sampling distribution around those elites. It repeats this process for several iterations.</p>
+          <p>Gradient-based planners can be faster when the objective is smooth and differentiable. Sampling-based planners are often more robust to non-smooth contact and multiple local optima, but can require many model rollouts. The JEPA-WM design study finds CEM with an L2 goal-embedding cost a strong general default in its evaluated tasks; it also reports that gradient methods can struggle in obstacle-rich or multi-solution settings. This is a benchmark-specific finding, not a universal planner ranking.</p>
+          <div class="callout"><strong>Prediction is not planning.</strong> A predictor answers “what might happen under this sequence?” A planner searches over sequences and chooses one according to a goal or cost. A model can predict well yet still be paired with a poor objective or optimizer.</div>
+        </section>
+
+        <section class="section" id="limits">
+          <p class="section-kicker">09 · What remains difficult</p>
+          <h2 class="section-title">Limitations of current world models</h2>
+          <div class="grid2">
+            <div class="card"><h3>Representation gaps</h3><p>A compact latent may omit small objects, contact geometry, mass, friction or hidden state that later controls the outcome.</p></div>
+            <div class="card"><h3>Data coverage</h3><p>Offline trajectories only reveal a limited range of actions and states. A planner may request actions far outside the training distribution.</p></div>
+            <div class="card"><h3>Compounding error</h3><p>Small one-step errors can accumulate over a long imagined rollout, making the final predicted state unreliable.</p></div>
+            <div class="card"><h3>Model exploitation</h3><p>An optimizer can find action sequences that look excellent to an imperfect model but fail in the real environment.</p></div>
+            <div class="card"><h3>Hidden randomness</h3><p>Occlusion, unobserved forces, actuator noise and other agents can make the same visible state evolve in different ways.</p></div>
+            <div class="card"><h3>Long-horizon structure</h3><p>One flat latent transition may struggle to represent both fast contact events and slow task-level progress.</p></div>
+          </div>
+          <p>There is also an evaluation problem: low latent prediction error does not guarantee a good action choice. Two models can have similar feature loss but differ sharply in whether their errors change the ranking of candidate plans. Conversely, a model can be visually inaccurate in irrelevant regions and still support a successful controller.</p>
+          <p>Real-robot transfer adds camera changes, embodiment differences, sensor calibration, safety constraints and the cost of collecting corrective data. A convincing claim therefore needs more than a good rollout video: it needs a controlled test of decisions, failures, uncertainty and deployment cost.</p>
+        </section>
+
+        <section class="section" id="causality">
+          <p class="section-kicker">10 · More than continuation</p>
+          <h2 class="section-title">Causality, counterfactual reasoning and multiple futures</h2>
+          <p>Seeing that two events occur together does not establish that one caused the other. A model trained only to continue observed videos may learn correlations without identifying what would change if an agent intervened.</p>
+          <div class="grid2">
+            <div class="card"><span class="label">Observation</span><h3>What usually follows?</h3><p>Estimate the next state from the observed history. This can work on familiar trajectories while relying on spurious correlations.</p></div>
+            <div class="card"><span class="label">Intervention</span><h3>What if I act differently?</h3><p>Condition on a chosen action and estimate its consequences. This requires action variation and adequate coverage of the relevant states.</p></div>
+          </div>
+          <div class="equation">p(z<sub>t+1</sub> | h<sub>t</sub>, do(a<sub>t</sub> = a))
+            <small>do(a = a) denotes an intervention: set the action to a, rather than merely observe that action a happened.</small>
+          </div>
+          <p>A useful counterfactual test holds the initial scene and history fixed, then compares two interventions: push the object left versus push it right; open the gripper versus close it; apply force versus leave the object untouched. The predicted outcomes should differ in the physically relevant way.</p>
+          <p>But a model cannot reliably answer arbitrary counterfactuals from data that never covers them. If it has never seen a particular contact, object mass or actuator regime, the prediction may be extrapolation. Strong causal claims need controlled interventions, varied actions, physical measurements or other assumptions that make the causal structure identifiable. LeCun’s 2022 proposal explicitly asks the world model to represent several plausible future states using latent variables for uncertainty. Most practical demonstrations discussed here still evaluate narrower predictors and planners; calibrated multi-future physical reasoning remains open.</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 230" role="img" aria-labelledby="branchTitle branchDesc">
+              <title id="branchTitle">Multiple futures from the same initial state</title>
+              <desc id="branchDesc">A shared current state branches into different predicted futures under different actions, with each future represented as a possibility rather than a single inevitable continuation.</desc>
+              <defs><marker id="arrow-diagram5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#617da9" stroke-width="1.2"/></marker></defs>
+              <rect class="node" x="20" y="83" width="128" height="64" rx="9"/><text x="84" y="110" text-anchor="middle" class="bold">Same history</text><text x="84" y="128" text-anchor="middle">and state</text>
+              <path class="arrow" d="M148 115 H196 V45 H235"/><path class="arrow" d="M196 115 H235"/><path class="arrow" d="M196 115 V185 H235"/>
+              <rect class="node-blue" x="237" y="15" width="126" height="55" rx="9"/><text x="300" y="38" text-anchor="middle" class="bold">Action A</text><text x="300" y="54" text-anchor="middle">push left</text>
+              <rect class="node-teal" x="237" y="88" width="126" height="55" rx="9"/><text x="300" y="111" text-anchor="middle" class="bold">Action B</text><text x="300" y="127" text-anchor="middle">push right</text>
+              <rect class="node-amber" x="237" y="161" width="126" height="55" rx="9"/><text x="300" y="184" text-anchor="middle" class="bold">Action C</text><text x="300" y="200" text-anchor="middle">do nothing</text>
+              <path class="arrow" d="M363 42 H425"/><path class="arrow" d="M363 115 H425"/><path class="arrow" d="M363 188 H425"/>
+              <rect class="node" x="427" y="15" width="190" height="55" rx="9"/><text x="522" y="38" text-anchor="middle" class="bold">Possible future A</text><text x="522" y="54" text-anchor="middle">with uncertainty</text>
+              <rect class="node" x="427" y="88" width="190" height="55" rx="9"/><text x="522" y="111" text-anchor="middle" class="bold">Possible future B</text><text x="522" y="127" text-anchor="middle">with uncertainty</text>
+              <rect class="node" x="427" y="161" width="190" height="55" rx="9"/><text x="522" y="184" text-anchor="middle" class="bold">Possible future C</text><text x="522" y="200" text-anchor="middle">with uncertainty</text>
+              <text x="650" y="110" class="tiny">not one</text><text x="650" y="124" class="tiny">certain future</text>
+            </svg>
+            <figcaption>A counterfactual planner branches from the same inferred state. Each branch should represent a distribution when the dynamics or hidden state are uncertain.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="uncertainty">
+          <p class="section-kicker">11 · A research opportunity</p>
+          <h2 class="section-title">Uncertainty-aware predictive representations</h2>
+          <p>A deterministic predictor returns one next latent vector. That can be useful when the future is nearly determined, but physical systems often contain ambiguity: the object may slip, a person may move, a contact may be missed, or the camera may hide the true state. The JEPA-WM design study explicitly notes that an MSE-trained deterministic predictor estimates the conditional mean of potentially multimodal futures. Its authors argue that deterministic benchmark dynamics, latent abstraction and closed-loop MPC make this workable in their tested tasks; that does not resolve uncertainty for stochastic or shifted physical dynamics.</p>
+          <div class="grid2">
+            <div class="card"><span class="label">Aleatoric uncertainty</span><h3>Irreducible variation</h3><p>Even with the correct state and model, the same action may have several plausible outcomes because the system is stochastic or partly unobserved.</p></div>
+            <div class="card"><span class="label">Epistemic uncertainty</span><h3>Model ignorance</h3><p>The model is unsure because it has limited data or has entered a state/action region unlike its training experience.</p></div>
+          </div>
+          <div class="equation">q<sub>φ</sub>(z<sub>t+1</sub> | h<sub>t</sub>, a<sub>t</sub>)
+            <small>Instead of one point prediction, estimate a conditional distribution over future latent states.</small>
+          </div>
+          <p>Possible approaches include ensembles of predictors, probabilistic latent heads, mixture distributions, quantile prediction or latent diffusion. Ensembles can expose disagreement between models; a probabilistic head can represent multi-modal outcomes. Neither automatically gives calibrated uncertainty: the predicted spread must be checked against held-out outcomes.</p>
+          <h3>A risk-aware planning objective</h3>
+          <p>A planner can penalize expected cost and the risk of bad outcomes, rather than optimizing only the mean prediction. For example:</p>
+          <div class="equation">J<sub>risk</sub> = E[J] + λ · CVaR<sub>α</sub>(J)
+            <small>J = trajectory cost; CVaRα = expected cost in the worst α-tail; λ = risk weight.</small>
+          </div>
+          <p>Other choices include variance penalties, chance constraints (“keep collision probability below a limit”) or a lower-confidence-bound objective. The right objective depends on the task: a robot handling glass should be more conservative than a game agent exploring a harmless level.</p>
+          <div class="demo" aria-labelledby="demoTitle">
+            <h3 id="demoTitle">Interactive intuition: how risk changes the selected plan</h3>
+            <p>Illustrative toy example only. Three action plans have different expected costs and uncertainty. Move the risk weight to see which plan minimizes mean cost plus λ × standard deviation.</p>
+            <div class="slider-row">
+              <div><label for="riskWeight">Risk penalty λ</label><input id="riskWeight" type="range" min="0" max="2" step="0.1" value="0" aria-describedby="riskHelp"></div>
+              <output id="riskValue" for="riskWeight">0.0</output>
+            </div>
+            <p id="riskHelp" class="small">Lower score is better. The numbers are invented for explanation, not measured results.</p>
+            <div class="candidate-list" id="candidateList">
+              <div class="candidate" data-mean="2.0" data-sd="2.0"><span class="letter">A</span><span>Fast / risky</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="score">2.00</span></div>
+              <div class="candidate" data-mean="2.6" data-sd="0.6"><span class="letter">B</span><span>Balanced</span><span class="bar-track"><span class="bar-fill" style="display:block;width:82%"></span></span><span class="score">2.60</span></div>
+              <div class="candidate" data-mean="3.2" data-sd="0.2"><span class="letter">C</span><span>Conservative</span><span class="bar-track"><span class="bar-fill" style="display:block;width:100%"></span></span><span class="score">3.20</span></div>
+            </div>
+            <p class="demo-result" id="riskResult" aria-live="polite">At λ = 0, plan A is selected because only expected cost matters.</p>
+          </div>
+          <h3>What must be measured?</h3>
+          <ul>
+            <li><strong>Calibration:</strong> do predicted intervals or success probabilities match observed frequencies?</li>
+            <li><strong>Sharpness:</strong> are predictions informative, rather than simply very wide?</li>
+            <li><strong>OOD detection:</strong> does uncertainty rise when object properties, camera conditions or dynamics shift?</li>
+            <li><strong>Decision value:</strong> does uncertainty-aware MPC reduce failures at the same rollout, latency and data budget?</li>
+          </ul>
+          <div class="callout amber"><strong>Open hypothesis:</strong> calibrated uncertainty in predictive latent representations, combined with closed-loop planning, can improve reliability under ambiguous physical dynamics and distribution shifts compared with deterministic latent prediction. This requires a controlled experiment; it is not a result established by the cited JEPA papers.</div>
+        </section>
+
+        <section class="section" id="hierarchy">
+          <p class="section-kicker">12 · Time scales and sensors</p>
+          <h2 class="section-title">Hierarchical and multimodal world models</h2>
+          <h3>Why hierarchy may help</h3>
+          <p>Physical systems evolve at different rates. A gripper closes quickly; an object slides over a few seconds; a robot completes a multi-step task over a much longer horizon. A flat predictor asked to model every detail at every time scale may waste capacity on fast variation that does not matter to the high-level goal.</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 245" role="img" aria-labelledby="hierTitle hierDesc">
+              <title id="hierTitle">Hierarchical world-model planning</title>
+              <desc id="hierDesc">A high-level model chooses a distant subgoal, a mid-level model chooses a motion segment, and a low-level model predicts short-horizon contact and control.</desc>
+              <defs><marker id="arrow-diagram6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#617da9" stroke-width="1.2"/></marker></defs>
+              <rect class="node-blue" x="30" y="35" width="185" height="70" rx="10"/><text x="122" y="61" text-anchor="middle" class="bold">High level</text><text x="122" y="80" text-anchor="middle">task / subgoal</text>
+              <path class="arrow" d="M215 70 H286"/>
+              <rect class="node-teal" x="288" y="35" width="185" height="70" rx="10"/><text x="380" y="61" text-anchor="middle" class="bold">Middle level</text><text x="380" y="80" text-anchor="middle">motion segment</text>
+              <path class="arrow" d="M473 70 H544"/>
+              <rect class="node-amber" x="546" y="35" width="185" height="70" rx="10"/><text x="638" y="61" text-anchor="middle" class="bold">Low level</text><text x="638" y="80" text-anchor="middle">contact / motor action</text>
+              <path class="arrow" d="M638 105 V158 H122 V105"/>
+              <text x="380" y="184" text-anchor="middle" class="tiny">execution and new observations feed back up the hierarchy</text>
+              <text x="122" y="220" text-anchor="middle" class="tiny">long horizon</text><text x="380" y="220" text-anchor="middle" class="tiny">medium horizon</text><text x="638" y="220" text-anchor="middle" class="tiny">short horizon</text>
+            </svg>
+            <figcaption>Illustrative hierarchy. Higher levels choose slower, abstract subgoals; lower levels resolve fast motion and contact.</figcaption>
+          </figure>
+          <p><a href="https://arxiv.org/abs/2610.06805v2" target="_blank" rel="noopener noreferrer">H-JEPA (2026, v2)</a> studies a hierarchy of action-conditioned JEPAs, each predicting at a different temporal scale. The authors report improvements over a flat JEPA in four simulated navigation/manipulation environments; on Visual AntMaze, a three-level hierarchy raises success from 18% to 73% in their setup. This is promising evidence for temporal abstraction, not a general guarantee that hierarchies always help.</p>
+          <h3>Why combine modalities?</h3>
+          <p>Vision alone can hide important physical state. Touch and force reveal contact; proprioception reveals the robot's configuration; audio can signal impacts, friction or material events. A multimodal model can predict how these signals relate and use whichever sensors remain informative.</p>
+          <div class="scroll-table">
+            <table>
+              <thead><tr><th>Signal</th><th>Information it can add</th><th>Example predictive question</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Vision</strong></td><td>Geometry, objects, motion, scene layout.</td><td>Where will the object move after a push?</td></tr>
+                <tr><td><strong>Touch / force</strong></td><td>Contact onset, pressure, slip, compliance.</td><td>Did the gripper actually secure the object?</td></tr>
+                <tr><td><strong>Audio</strong></td><td>Impact, vibration, scraping and other acoustic events.</td><td>Did the object hit the surface or continue sliding?</td></tr>
+                <tr><td><strong>Proprioception</strong></td><td>Joint positions, velocities, gripper state and motor response.</td><td>Did the commanded motion match the robot's actual motion?</td></tr>
+                <tr><td><strong>Actions</strong></td><td>The control input that can intervene on the environment.</td><td>What changes if the same state receives a different command?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>V-JEPA 2.1's multimodal tokenizers concern image and video inputs; they should not be confused with a fully integrated vision–touch–audio–proprioception robot world model. Combining those physical modalities remains a meaningful research direction.</p>
+        </section>
+
+        <section class="section" id="comparisons">
+          <p class="section-kicker">13 · Related approaches</p>
+          <h2 class="section-title">How do the main world-model approaches differ?</h2>
+          <p>“World model” describes a role, not one architecture. These methods make different choices about what to predict, how to train, and how a planner or policy uses the result.</p>
+          <div class="scroll-table">
+            <table>
+              <thead><tr><th>Approach</th><th>What is learned / predicted?</th><th>How decisions are made</th><th>Useful distinction</th></tr></thead>
+              <tbody>
+                <tr><td><strong>JEPA / V-JEPA</strong></td><td>Masked or future visual representations, not necessarily pixels.</td><td>Downstream probes or a separate action-conditioned planner.</td><td>Predictive representation learning; action control must be added and evaluated separately.</td></tr>
+                <tr><td><strong>DINO-WM</strong></td><td>Uses pretrained DINOv2 visual features and learns action-conditioned feature dynamics from offline trajectories.</td><td>Optimizes candidate action sequences, commonly with CEM; can be wrapped in MPC.</td><td>Shows that a strong spatial visual encoder plus a learned predictor can support zero-shot goal-image planning in tested environments.</td></tr>
+                <tr><td><strong>DreamerV3</strong></td><td>A recurrent latent state-space model predicts future representations, rewards and continuation signals from interaction data.</td><td>Actor–critic learning improves behaviour using imagined rollouts from the world model.</td><td>A model-based RL system trained from environment interaction and reward—not simply a passive JEPA encoder.</td></tr>
+                <tr><td><strong>MuZero</strong></td><td>Learns latent representation, dynamics and prediction networks that output reward, policy and value.</td><td>Tree search plans in the learned latent state.</td><td>It does not need to reconstruct observations; it learns the quantities needed for search and decision-making.</td></tr>
+                <tr><td><strong>Video diffusion (e.g. Sora)</strong></td><td>Generates a distribution over video frames or compressed spacetime representations.</td><td>Usually conditioned on text or visual prompts; action-controllable planning is a separate design problem.</td><td>Rich visual futures can be useful, but plausible-looking video is not proof of controllable, physically calibrated dynamics.</td></tr>
+                <tr><td><strong>Interactive generators (e.g. Genie)</strong></td><td>Learns a video tokenizer, dynamics model and latent actions from internet videos.</td><td>Users act inside generated environments frame by frame.</td><td>Closer to an interactive simulator; learned latent actions are not necessarily equivalent to robot motor commands.</td></tr>
+                <tr><td><strong>VLA (e.g. RT-2, OpenVLA)</strong></td><td>Maps visual and language observations directly to actions.</td><td>Predicts action tokens or continuous controls as a policy.</td><td>Can be highly capable without exposing an explicit reusable model of future physical states.</td></tr>
+                <tr><td><strong>JEPA-WM / LeWorldModel</strong></td><td>Action-conditioned latent prediction; LeWM also studies end-to-end training from pixels with SIGReg.</td><td>Latent-space planning, often with sampling-based optimization.</td><td>Tests how predictive representations can become practical visual control models.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Two useful cautions from the literature</h3>
+          <p><strong>First, visual generation and decision quality are different tests.</strong> Sora's technical report describes a text-conditioned diffusion model operating on spacetime patches and explicitly frames physical simulation as a promising direction, while also noting that model details are not fully disclosed. It is not an action-conditioned robot controller.</p>
+          <p><strong>Second, a JEPA label does not guarantee the best control representation.</strong> The JEPA-WM design study (Terver et al., arXiv v4, September 2026; accepted at TMLR) compares DINOv2, DINOv3, V-JEPA and V-JEPA 2 encoders on specific simulated and robot-planning tasks. In that study, frozen DINOv2/v3 encoders outperform the tested V-JEPA/V-JEPA 2 encoders on several of the chosen tasks, which the authors relate to fine-grained object segmentation and local spatial detail. Their tuned JEPA-WM system nevertheless outperforms DINO-WM and V-JEPA 2-AC in most of the reported environments. This is a useful counterexample to simplistic rankings: representation quality must be judged against the downstream action, data and planner, not by architectural family name.</p>
+          <p>A newer hybrid direction is <a href="https://arxiv.org/abs/2609.37250" target="_blank" rel="noopener noreferrer">V-JEPA Policy (2026 preprint)</a>: a future-latent predictor built on a frozen V-JEPA 2.1 encoder is paired with an action-generation expert. This bridges explicit future prediction and policy learning; it is a preprint, not yet a settled standard.</p>
+        </section>
+
+        <section class="section" id="evaluation">
+          <p class="section-kicker">14 · How to test claims</p>
+          <h2 class="section-title">Benchmarks and evaluation methodology</h2>
+          <p>Evaluate the representation, the predictor and the controller separately. A single score cannot tell whether a model sees the scene well, predicts the right dynamics, or merely exploits an imperfect planning objective.</p>
+          <div class="scroll-table">
+            <table>
+              <thead><tr><th>Evaluation layer</th><th>What to measure</th><th>Example benchmarks / tasks</th><th>Common mistake</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Representation</strong></td><td>Linear probes, object/state decoding, motion and action anticipation, dense spatial features.</td><td>ImageNet, Something-Something-v2, Kinetics, EPIC-KITCHENS, Ego4D, depth and segmentation tasks.</td><td>Assume a high classification score implies controllable dynamics.</td></tr>
+                <tr><td><strong>Physical prediction</strong></td><td>Object position/velocity, contact events, state error, multi-step rollout error and counterfactual consistency.</td><td>Physion, CLEVRER, PHYRE, IntPhys-style tests and held-out simulator perturbations.</td><td>Report only one-step latent loss or visual quality.</td></tr>
+                <tr><td><strong>Planning / control</strong></td><td>Task success, return, collision or constraint violations, steps-to-goal, data efficiency and planning latency.</td><td>Push-T, PointMaze, Wall, Meta-World, RoboCasa, DROID and Visual AntMaze.</td><td>Compare planners with different rollout budgets or task-specific tuning.</td></tr>
+                <tr><td><strong>Uncertainty</strong></td><td>Negative log-likelihood or CRPS for probabilistic forecasts; interval coverage; calibration of success probabilities; OOD detection.</td><td>Held-out dynamics, object properties, viewpoints, sensor dropouts and unseen action sequences.</td><td>Call ensemble disagreement “calibrated uncertainty” without checking frequencies.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>A defensible experimental protocol</h3>
+          <ol class="steps">
+            <li><span><strong>Split by the source of generalization.</strong> Hold out trajectories, objects, scenes, physical parameters or embodiments—not just random adjacent frames from the same video.</span></li>
+            <li><span><strong>Fix the action and compute budget.</strong> Match training data, candidate rollouts, planner iterations, model calls and wall-clock latency across methods.</span></li>
+            <li><span><strong>Use meaningful baselines.</strong> Include a reactive policy, deterministic latent predictor, random or fixed action search, a strong generative baseline where relevant, and an oracle simulator when available.</span></li>
+            <li><span><strong>Measure more than prediction error.</strong> Report physical event/state accuracy, task success, safety failures, calibration and how errors change the ranking of candidate plans.</span></li>
+            <li><span><strong>Repeat and expose failure cases.</strong> Use multiple seeds, uncertainty intervals, per-task results and examples where the model is confidently wrong.</span></li>
+          </ol>
+          <div class="callout"><strong>Recommended principle:</strong> a world model should be evaluated by whether it improves decisions under controlled conditions—not by whether its internal features look interpretable or its generated futures look convincing.</div>
+        </section>
+
+        <section class="section" id="agenda">
+          <p class="section-kicker">15 · Research programme</p>
+          <h2 class="section-title">Four research directions worth testing</h2>
+          <p>The following directions are deliberately not ranked by allegiance to a particular architecture. They ask different scientific questions and can be compared using explicit criteria: novelty, data availability, causal identifiability, control relevance and experimental cost.</p>
+          <div class="research-card">
+            <h3>A. Causal and counterfactual physical reasoning <span class="tag proposal">Direction</span></h3>
+            <p><strong>Question:</strong> can a model predict how an object changes under interventions it has not frequently observed, rather than merely continue familiar videos?</p>
+            <p>Design controlled action pairs from the same initial state—push left/right, vary force, open/close gripper—and test whether the model predicts the correct difference in motion and contact. Evaluate counterfactual consistency, intervention generalization and physical event accuracy.</p>
+            <p class="test"><strong>Key risk:</strong> apparent causal understanding may be interpolation over familiar trajectories. Data coverage and the intervention protocol must be explicit.</p>
+          </div>
+          <div class="research-card">
+            <h3>B. Uncertainty-aware latent prediction and robust planning <span class="tag hyp">Preferred starting hypothesis</span></h3>
+            <p><strong>Hypothesis:</strong> calibrated uncertainty in predictive latent representations, combined with closed-loop planning, can improve reliability under ambiguous physical dynamics and distribution shifts compared with deterministic latent prediction.</p>
+            <p>Begin with a deterministic latent predictor and a matched probabilistic or ensemble alternative. Calibrate predictions on held-out trajectories, then compare ordinary MPC with a risk-aware planner under controlled changes to dynamics, objects, viewpoints or actuation. Keep the number of candidate rollouts and replanning frequency equal.</p>
+            <p class="test"><strong>Primary measurements:</strong> task success, unsafe failures, interval coverage or CRPS/NLL, OOD performance and wall-clock planning cost. Ablate uncertainty estimation separately from the risk-sensitive objective.</p>
+            <p class="test"><strong>Stop rule:</strong> if the uncertainty estimates are not calibrated, or the apparent planning gain disappears under equal compute and an untouched shift split, do not claim robust planning. Diagnose or reject the hypothesis.</p>
+          </div>
+          <div class="research-card">
+            <h3>C. Hierarchical world models for long-horizon tasks <span class="tag proposal">Direction</span></h3>
+            <p><strong>Question:</strong> can a hierarchy separate fast physical dynamics from slower task progress, reducing planning cost without losing important constraints?</p>
+            <p>Compare a flat predictor with two- and three-level models on a task that naturally decomposes into subgoals. Measure long-horizon success, planner compute, subgoal consistency and error propagation between levels.</p>
+            <p class="test"><strong>Key risk:</strong> a high-level model can choose an impossible subgoal or hide low-level constraints. Evaluate the full closed loop, not only each level in isolation.</p>
+          </div>
+          <div class="research-card">
+            <h3>D. Multimodal predictive representations <span class="tag proposal">Direction</span></h3>
+            <p><strong>Question:</strong> do vision, touch, audio and proprioception jointly predict physical events better than visual input alone?</p>
+            <p>Start with a shared temporal task: predict contact onset, slip, grasp success or object motion. Compare single-modality, late-fusion and cross-modal prediction; test missing sensors and disagreement between modalities.</p>
+            <p class="test"><strong>Key risk:</strong> modality fusion can learn shortcuts or become brittle when a sensor is unavailable. Report per-modality ablations and sensor-dropout performance.</p>
+          </div>
+          <p>These directions can combine later. For a clean first paper, keep the initial claim narrow: does calibrated predictive uncertainty improve closed-loop decisions under a predeclared distribution shift, at the same model and planning budget?</p>
+        </section>
+
+        <section class="section" id="reading">
+          <p class="section-kicker">16 · Read the primary sources</p>
+          <h2 class="section-title">A serious reading list</h2>
+          <p>Read in order: first the architectural proposal, then the JEPA objective, then action-conditioned planning and the alternatives. Version notes below reflect the latest revisions identified for this guide as of 11 December 2026; a preprint revision is not the same thing as peer-reviewed publication.</p>
+          <ol class="reading-list">
+            <li><strong>LeCun (2022) — A Path Towards Autonomous Machine Intelligence.</strong> <span class="tag proposal">Research proposal</span><p>The larger architecture: world model, configurator, actor, cost module, memory and hierarchical planning. Read it as a programme, not a demonstrated end-to-end system.</p><p class="links"><a href="https://openreview.net/forum?id=BZ5a1r-kVsf" target="_blank" rel="noopener noreferrer">OpenReview paper and discussion</a></p></li>
+            <li><strong>Assran et al. (2023) — Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (I-JEPA).</strong> <span class="tag demo">ICCV 2023 · arXiv v3</span><p>The original image-based JEPA: context and target blocks, masking strategy and latent prediction.</p><p class="links"><a href="https://arxiv.org/abs/2301.08243v3" target="_blank" rel="noopener noreferrer">Paper v3</a> · <a href="https://github.com/facebookresearch/ijepa" target="_blank" rel="noopener noreferrer">Code</a> · <a href="https://ai.meta.com/research/publications/self-supervised-learning-from-images-with-a-joint-embedding-predictive-architecture/" target="_blank" rel="noopener noreferrer">Meta research page</a></p></li>
+            <li><strong>Bardes et al. (2024) — Revisiting Feature Prediction for Learning Visual Representations from Video (V-JEPA).</strong> <span class="tag demo">arXiv v1</span><p>How masked video feature prediction can learn transferable visual representations without pixel reconstruction, text labels or contrastive negatives.</p><p class="links"><a href="https://arxiv.org/abs/2404.08471v1" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://github.com/facebookresearch/jepa" target="_blank" rel="noopener noreferrer">Code</a> · <a href="https://ai.meta.com/blog/v-jepa-yann-lecun-ai-model-video-joint-embedding-predictive-architecture/" target="_blank" rel="noopener noreferrer">Meta explanation</a></p></li>
+            <li><strong>Assran et al. (2025) — V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning.</strong> <span class="tag demo">2025 paper</span><p>Large-scale action-free video pretraining, downstream anticipation and action-conditioned robot post-training.</p><p class="links"><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://github.com/facebookresearch/vjepa2" target="_blank" rel="noopener noreferrer">Code</a> · <a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/" target="_blank" rel="noopener noreferrer">Meta research blog</a></p></li>
+            <li><strong>Mur-Labadia et al. (2026) — V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning.</strong> <span class="tag demo">arXiv v3 · 11 Jun 2026</span><p>Dense predictive loss, deep self-supervision and image/video tokenizers. Useful for understanding the next representation-learning step after V-JEPA 2.</p><p class="links"><a href="https://arxiv.org/abs/2603.14482v3" target="_blank" rel="noopener noreferrer">Paper v3</a> · <a href="https://github.com/facebookresearch/vjepa2" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+            <li><strong>Zhou et al. (2025) — DINO-WM: World Models on Pre-trained Visual Features Enable Zero-shot Planning.</strong> <span class="tag demo">ICML 2025</span><p>A useful baseline for action-conditioned visual planning with pretrained DINO features and offline trajectories.</p><p class="links"><a href="https://proceedings.mlr.press/v267/zhou25t.html" target="_blank" rel="noopener noreferrer">PMLR paper</a> · <a href="https://github.com/gaoyuezhou/dino_wm" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+            <li><strong>Terver et al. (2026) — What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?</strong> <span class="tag demo">TMLR 2026 · arXiv v4</span><p>A design-space study of encoder choice, predictor, training horizon, proprioception and planning optimizer; compares JEPA-WMs with DINO-WM and V-JEPA 2-AC.</p><p class="links"><a href="https://arxiv.org/abs/2512.24497v4" target="_blank" rel="noopener noreferrer">Paper v4</a> · <a href="https://github.com/facebookresearch/jepa-wms" target="_blank" rel="noopener noreferrer">Code and data</a></p></li>
+            <li><strong>Maes et al. (2026) — LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels.</strong> <span class="tag demo">arXiv v3 · 3 Jun 2026</span><p>An alternative route to stable JEPA training with next-embedding prediction and SIGReg, plus latent planning experiments.</p><p class="links"><a href="https://arxiv.org/abs/2603.19312v3" target="_blank" rel="noopener noreferrer">Paper v3</a> · <a href="https://github.com/lucas-maes/le-wm" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+            <li><strong>Zhang et al. (2026) — H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning.</strong> <span class="tag demo">arXiv v2 · 1 Nov 2026</span><p>Hierarchical action-conditioned JEPAs and top-down subgoal planning across multiple time scales. A recent preprint with promising simulated results.</p><p class="links"><a href="https://arxiv.org/abs/2610.06805v2" target="_blank" rel="noopener noreferrer">Paper v2</a> · <a href="https://github.com/kevinghst/H-JEPA" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+            <li><strong>Hafner et al. (2025) — Mastering Diverse Control Tasks Through World Models (DreamerV3).</strong> <span class="tag demo">Nature 2025</span><p>A strong alternative: learned latent dynamics, reward prediction and actor–critic learning from interaction, with imagined rollouts.</p><p class="links"><a href="https://www.nature.com/articles/s41586-025-08744-2" target="_blank" rel="noopener noreferrer">Nature paper</a> · <a href="https://github.com/danijar/dreamerv3" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+            <li><strong>Schrittwieser et al. (2020) — Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero).</strong> <span class="tag demo">Nature 2020</span><p>Learned latent dynamics for reward, policy and value prediction, combined with tree search rather than observation reconstruction.</p><p class="links"><a href="https://www.nature.com/articles/s41586-020-03051-4" target="_blank" rel="noopener noreferrer">Nature paper</a></p></li>
+            <li><strong>OpenAI (2024) — Video Generation Models as World Simulators (Sora).</strong> <span class="tag proposal">Technical report</span><p>A generative video perspective on world simulation. Read the limitations as carefully as the visual examples; the report does not specify a general action-conditioned control API.</p><p class="links"><a href="https://openai.com/index/video-generation-models-as-world-simulators/" target="_blank" rel="noopener noreferrer">Technical report</a></p></li>
+            <li><strong>Bruce et al. (2024) — Genie: Generative Interactive Environments.</strong> <span class="tag demo">Research paper</span><p>An interactive world generator trained from unlabeled videos, with a video tokenizer, autoregressive dynamics model and learned latent actions.</p><p class="links"><a href="https://deepmind.google/research/publications/60474/" target="_blank" rel="noopener noreferrer">DeepMind paper page</a></p></li>
+            <li><strong>Zitkovich et al. (2023) — RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control.</strong> <span class="tag demo">CoRL 2023</span><p>A policy-centric alternative: vision-language inputs are mapped directly to action tokens, without requiring a separate explicit world model.</p><p class="links"><a href="https://proceedings.mlr.press/v229/zitkovich23a.html" target="_blank" rel="noopener noreferrer">PMLR paper</a></p></li>
+            <li><strong>Kim et al. (2024) — OpenVLA: An Open-Source Vision-Language-Action Model.</strong> <span class="tag demo">arXiv 2024</span><p>An open 7B-parameter VLA trained on robot demonstrations; a useful policy baseline when comparing predictive planning with direct action generation.</p><p class="links"><a href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://github.com/openvla/openvla" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+            <li><strong>Zhang et al. (2026) — V-JEPA Policy: Building Effective World-Action Models on Predictive Visual Latents.</strong> <span class="tag hyp">arXiv preprint</span><p>A recent hybrid that couples a future-latent predictor with an action-generation expert, built on V-JEPA 2.1 features. Treat reported results as preprint evidence.</p><p class="links"><a href="https://arxiv.org/abs/2609.37250" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://github.com/breez3young/VJEPA-Policy" target="_blank" rel="noopener noreferrer">Code</a></p></li>
+          </ol>
+          <p class="footnote">Version and status note: I-JEPA arXiv v3 (13 Apr 2023); V-JEPA arXiv v1 (15 Feb 2024); V-JEPA 2 paper (2025); V-JEPA 2.1 arXiv v3 (11 Jun 2026); JEPA-WM arXiv v4 (2 Sep 2026; TMLR acceptance noted in the revision history); LeWorldModel arXiv v3 (3 Jun 2026); H-JEPA arXiv v2 (1 Nov 2026). Re-check arXiv and venue pages before citing in a submission.</p>
+        </section>
+
+        <footer>
+          <span>RamForZero · World Models explainer</span>
+          <span><a href="#main">Back to top</a> · <a href="/explainer/">Explainer index</a></span>
+        </footer>
+      </article>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const slider = document.getElementById('riskWeight');
+      const value = document.getElementById('riskValue');
+      const result = document.getElementById('riskResult');
+      const candidates = [...document.querySelectorAll('#candidateList .candidate')];
+      if (!slider || !value || !result || !candidates.length) return;
+      const update = () => {
+        const lambda = Number(slider.value);
+        value.value = lambda.toFixed(1);
+        let best = null;
+        const scores = candidates.map((item) => {
+          const score = Number(item.dataset.mean) + lambda * Number(item.dataset.sd);
+          if (!best || score < best.score) best = {item, score};
+          return score;
+        });
+        const max = Math.max(...scores, 1);
+        candidates.forEach((item, index) => {
+          const score = scores[index];
+          item.classList.toggle('best', item === best.item);
+          item.querySelector('.score').textContent = score.toFixed(2);
+          item.querySelector('.bar-fill').style.width = `${Math.max(3, 100 * score / max)}%`;
+        });
+        const letter = best.item.querySelector('.letter').textContent;
+        const name = best.item.children[1].textContent;
+        result.textContent = `At λ = ${lambda.toFixed(1)}, plan ${letter} (${name}) has the lowest illustrative risk-adjusted score: ${best.score.toFixed(2)}.`;
+      };
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
